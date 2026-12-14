@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Flip finder HUD
 // @namespace    flipfinder
-// @version      4.0
+// @version      4.1
 // @description  Profit badges on Vinted, Facebook Marketplace, eBay, Gumtree and any other UK shopping site, using Flip finder's CeX prices.
 // @match        *://*/*
 // @exclude      *://claude.ai/*
@@ -82,7 +82,7 @@ function score0(title,price){
    else if(am&&!joined&&!/\b(console|handheld|bundle|\d+\s?(gb|tb))\b/.test(nt)){const tail=nt.slice(nt.lastIndexOf(am[0])+am[0].length).replace(/[^a-z0-9]/g,"");const cap=/controller|gamepad|joy-con|headset|headphone|wheel|keyboard/.test(am[0])?75:/dock|charging/.test(am[0])?60:35;if(tail.length<8&&price<=cap)accLikely=true} }
   if(it.c!=="game"&&gameLikeRaw(title)&&price<V.lo.v*0.25)return{game:true,price,title};
   let bx=[],bsum=0;if(it.c!=="game"){const parts=NORM(title).split(/\s*(?:\+|&|,|\bwith\b|\band\b|\bplus\b|\binc(?:luding)?\b)\s*/).slice(1).filter(p=>p.replace(/[^a-z]/g,"").length>3);
-   for(const p of parts.slice(0,6)){const sv=FORCE;FORCE="game";const plat=(NORM(title).match(/\b(switch 2|switch|ps5|ps4|xbox series|xbox one|3ds|ds|wii u|wii|gamecube|ps2|ps3|psp)\b/)||[""])[0];const m=match(p+" "+plat+" game")||match(p+" game");FORCE=sv;if(m&&m!==it&&m.c==="game"&&!bx.includes(m)){const mv=value(m);if(mv){bx.push(m);bsum+=mv.lo.v}}}}
+   for(const p of parts.slice(0,6)){const sv=FORCE;FORCE="game";const plat=(NORM(title).match(/\b(switch 2|switch|ps5|ps4|xbox series|xbox one|3ds|ds|wii u|wii|gamecube|ps2|ps3|psp)\b/)||[""])[0];const m=plat?match(p+" "+plat+" game"):match(p+" game");FORCE=sv;if(m&&m!==it&&m.c==="game"&&!bx.includes(m)){const mv=value(m);if(mv){bx.push(m);bsum+=mv.lo.v}}}}
   const c=cost(price),lo=Math.round(V.lo.v+bsum-c),hi=Math.round(V.hi.v+bsum-c);let lo2=lo,hi2=hi;
   let warn="";const bundle=it.c!=="game"&&/\b(game|games|\d+\s*games?)\b/i.test(NORM(title));if(BAD.test(title))warn="⚠ check: "+title.match(BAD)[0];else if(BADX.test(title))warn="⚠ check: "+title.match(BADX)[0];
   else if(it.c!=="game"&&price<V.lo.v*0.25&&!accLikely)warn="❓ far too cheap for the real thing: accessory, box, faulty or scam? Check it";
@@ -110,7 +110,7 @@ const getFix=t=>{try{return (JSON.parse(localStorage.getItem(FIXK)||"{}"))[fixKe
 const setFix=(t,v)=>{try{const m=JSON.parse(localStorage.getItem(FIXK)||"{}");if(v==null)delete m[fixKey(t)];else m[fixKey(t)]=v;localStorage.setItem(FIXK,JSON.stringify(m))}catch(e){}};
 const CTX=()=>{try{const u=new URL(location.href);return NORM((u.searchParams.get("search_text")||"")+" "+decodeURIComponent(u.pathname).replace(/[-\/]/g," "))}catch(e){return""}};
 const GAMEEV=/\b(game|games|cartridge|cart|pegi|game only|sealed game|switch 2 edition|remaster(ed)?|goty|game of the year)\b/;
-const HWEV=/\b(console|consoles|handheld|bundle|controllers?|joy-con|\d+(gb|tb)|oled|lite|slim|pro|digital edition|disc edition|charger|dock|hdmi|boxed console|system)\b/;
+const HWEV=/\b(console|consoles|handheld|bundle|controllers?|joy-cons?|\d+(gb|tb)|oled|lite|slim|pro|digital edition|disc edition|charger|dock|hdmi|boxed console|system)\b/;
 
 
 /* Find catalogue games named in a listing's title + description (for games bundles).
@@ -140,7 +140,7 @@ function score(title,price){
   if(gv&&!hv)return gv;
   if(hv&&!gv&&!hv.acc&&/\bbundle\b/.test(NORM(title))&&price<0.45*hv.V.lo.v&&!/\b(console|handheld|joy-con|oled|lite|dock|charger|\d+(gb|tb))\b/.test(NORM(title)))return{game:true,price,title,bundle:true};
   const unexpl=hv?tok(title).filter(t=>!tok(hv.it.q+" "+hv.it.n).includes(t)&&!DESCW.has(t)&&!NOISE.has(t)&&!OPT.has(t)&&!/^\d+(gb|tb)?$/.test(t)&&t.length>2):[];
-  if(hv&&!gv&&(hv.it._vague||unexpl.length>=2)&&!hv.acc&&!HWEV.test(NORM(title))&&(FRANCH.test(NORM(title))||gameLikeRaw(title)||/\b(collectors?|edition|sealed|pal|remaster(ed)?)\b/.test(NORM(title))))return{game:true,price,title};
+  if(hv&&!gv&&(hv.it._vague||unexpl.length>=2)&&!hv.acc&&!/^\s*(nintendo\s+)?(switch|ps[2-5]|playstation|xbox|wii|3ds|2ds|ds|gameboy|psp|vita|steam deck)\b/.test(NORM(title))&&!HWEV.test(NORM(title))&&(FRANCH.test(NORM(title))||gameLikeRaw(title)||/\b(collectors?|edition|sealed|pal|remaster(ed)?)\b/.test(NORM(title))))return{game:true,price,title};
   if(hv&&!gv){if(d&&d.game&&GAMEEV.test(NORM(title))&&!HWEV.test(NORM(title)))return d;if(!hv.acc&&GPLAT.test(NORM(title))&&gameLikeRaw(title)&&!HWEV.test(NORM(title))&&lik(hv,title,"h")<-2.5)return{game:true,price,title};return hv}
   return d;
 }
@@ -169,7 +169,7 @@ function badge(host,s){
   if(getComputedStyle(host).position==="static")host.style.position="relative";
   const b=document.createElement("div");b.className="ffb";
   const bc0=cost(s.price);b.style.border="2px solid "+col(s.lo,bc0);
-  b.innerHTML=`<span style="color:${col(s.lo,bc0)}">${s.warn&&s.warn[0]==="❓"?"❓ ":""}${F(s.lo)}${s.hi>s.lo?" to "+F(s.hi):""}</span> ${s.lo>=BIG&&!s.warn?"🔥":""}<small>${(s.amb?s.it.n.replace(/\s*\d+\s?(GB|TB)\b/i,"").split(" (")[0]+(s.it.c==="game"?" (platform?)":" (storage?)"):s.it.n).slice(0,34)}${s.it.drop?" ⬇️£"+s.it.drop:""}${!isG(s.lo,cost(s.price))&&maxBuy(s.V.lo.v+(s.bsum||0))>=s.price*0.5?"<br>💬 offer £"+maxBuy(s.V.lo.v+(s.bsum||0)):s.lo<0?"<br>⏭ skip: only worth it under £"+Math.max(0,maxBuy(s.V.lo.v+(s.bsum||0))):""}${s.warn?"<br>"+s.warn:""}</small>`;
+  b.innerHTML=`<span style="color:${col(s.lo,bc0)}">${s.warn&&s.warn[0]==="❓"?"❓ ":""}${F(s.lo)}${s.hi>s.lo?" to "+F(s.hi):""}</span> ${s.lo>=BIG&&!s.warn?"🔥":""}<small>${(s.amb?s.it.n.replace(/\s*\d+\s?(GB|TB)\b/i,"").split(" (")[0]+(s.it.c==="game"?" (platform?)":" (storage?)"):s.it.n).slice(0,34)}${s.it.drop?" ⬇️£"+s.it.drop:""}${(()=>{const o=s._off!=null?s._off:maxBuy(s.V.lo.v+(s.bsum||0));return !isG(s.lo,cost(s.price))&&o>=s.price*0.5?"<br>💬 offer £"+o:s.lo<0?"<br>⏭ skip: only worth it under £"+Math.max(0,o):""})()}${s.warn?"<br>"+s.warn:""}</small>`;
   put(host,b);
 }
 function scanVinted(){
@@ -182,6 +182,7 @@ function scanVinted(){
     a.dataset.ff=1;
     const ta=(a.getAttribute("title")||"").split(",")[0];const title=ta||m[1].replace(/-/g," ");
     const s=score(ta?ta:title,pr);
+    try{const id=(a.getAttribute("href").match(/items\/(\d+)/)||[])[1];const S=JSON.parse(localStorage.getItem("ff_seen")||"{}")[id];if(S&&s&&s.it&&!s.game&&!s.acc&&Date.now()-S.t<7*864e5){s.lo=S.lo;s.hi=S.hi;s.amb=false;s._off=S.off;s.warn="✔ checked listing"+(S.why?": "+S.why:"")}}catch(e){}
     const host=a.querySelector("img")?a.querySelector("img").parentElement:a;
     if(s)badge(host,s);else{const tt=title+" "+m[1].replace(/-/g," ");{const nt=NORM(tt);if(ACCW.test(nt)&&KEYW.test(nt))badge(host,{acc:true,word:nt.match(ACCW)[0],it:{n:nt.match(KEYW)[0]}})}}
   });
@@ -234,7 +235,7 @@ function partCost(itemName,key,est){let keys=PK[key]||[];if(/xbox/i.test(itemNam
  const v=keys.map(k=>PARTSP[k]&&PARTSP[k].sells);if(keys.length&&v.every(x=>x>0))return{c:v.reduce((a,b)=>a+b,0),src:"CeX shop"};return{c:est,src:"estimate"}}
 const ALLGONE=/\b(tablet only|console only|unit only|handheld only|screen only|just the (console|tablet|handheld|unit)|no accessories|nothing else included|body only)\b/i;
 const MISS={joycons:/\b(no|without|missing|minus)\s+(the\s+)?joy-?cons?\b|joy-?cons?\s+(not|aren.?t)\s+included/i,
- joyhalf:/\b(one|1|single|left|right)\s+joy-?con\b|\b(1|one)\s+controller\s+missing|missing\s+(one|1|a)\s+(joy-?con|controller)/i,
+ joyhalf:/\b(one|1|single|left|right)\s+joy[- ]?cons?\b|\b(1|one)\s+controller\s+missing|missing\s+(one|1|a)\s+(joy-?con|controller)/i,
  dock:/\b(no|without|missing)\s+(the\s+)?dock\b/i,charger:/\b(no|without|missing)\s+(the\s+)?(charger|charging cable|power (supply|adapter))\b/i,
  controller:/\b(no|without|missing)\s+(the\s+)?(controller|pad)\b/i,controllers:/\b(no|without|missing)\s+(the\s+)?controllers\b/i,
  case:/\b(no|without|missing)\s+(the\s+)?(charging\s+)?case\b|\bbuds? only\b|\bearbuds only\b/i,
@@ -300,7 +301,9 @@ function panel(){
     let gx=[];if(s.it.c!=="game"){const plat=(NORM(title+" "+s.it.n).match(/\b(switch 2|switch|ps5|ps4|xbox series|xbox one|3ds|ds|wii u|wii|gamecube|ps2|ps3|psp)\b/)||[""])[0];const have=new Set((s.bx||[]).map(m=>m.n));gx=gamesIn(title+" "+(L0.desc||"")+" "+plat).filter(g=>!have.has(g.n));if(gx.length){s.bsum=(s.bsum||0)+gx.reduce((a,g)=>a+value(g).lo.v,0);s.bx=[...(s.bx||[]),...gx]}}
     const nGames=(()=>{const m=NORM(title+" "+(L0.desc||"")).match(/\b(\d{1,2})\s*(x\s*)?(other\s+)?games?\b/);return m?+m[1]+(/other/.test(m[0])?(s.bx||[]).length:0):0})();const vin=site()==="vinted";const realCost=vin&&L.incl?L.incl+(L.post||POST):cost(pr)+(site()==="ebay"&&!/free postage/i.test(L.txt)?(L.post||0):0);
     const P=r=>Math.round(r.v+(s.bsum||0)-realCost-A.ded);const lk=A.grade?s.V.all.find(r=>r.g===A.grade):null;
-    const head=lk?P(lk):P(s.V.all[0]),hi=P(s.V.all[s.V.all.length-1]);const c=A.red?"#f87171":col(head,realCost);
+    const head=lk?P(lk):P(s.V.all[0]),hi=P(s.V.all[s.V.all.length-1]);
+    /* remember this listing's full result so its search tile shows the same number next time */
+    try{const id=(location.href.match(/items\/(\d+)/)||[])[1];if(id){const why=[A.miss.length?"missing "+A.miss.map(m=>m[0]).join(", "):"",A.flags.length?A.flags[0]:"",(s.bx||[]).length?"games +£"+Math.round(s.bsum):""].filter(Boolean).join(" · ");const S=JSON.parse(localStorage.getItem("ff_seen")||"{}");S[id]={lo:head,hi,c:realCost,why,off:maxBuy((lk||s.V.all[0]).v+(s.bsum||0)-A.ded,vin?L.post:0),t:Date.now()};const ks=Object.keys(S);if(ks.length>400)ks.sort((a,b)=>S[a].t-S[b].t).slice(0,ks.length-400).forEach(k=>delete S[k]);localStorage.setItem("ff_seen",JSON.stringify(S))}}catch(e){}const c=A.red?"#f87171":col(head,realCost);
     d.style.borderColor=c;
     const buyers=r=>[["CeX",r.cex],["Mazuma",r.mz],["musicMagpie",r.mm]];
     d.innerHTML=`<button class="x" aria-label="Close">×</button><div style="opacity:.8;font-size:12px">${s.it.n}${L.cond?" · listed "+L.cond:""}</div>
