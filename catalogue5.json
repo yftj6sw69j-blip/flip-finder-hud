@@ -1,0 +1,15 @@
+{
+  "updated": "14 Dec 2026",
+  "source": "CeX UK sell search",
+  "items": [
+    {"name": "Ghost of Yotei", "grade": "", "cat": "game", "cash": 16, "voucher": 22, "q": "ghost of yotei ps5"},
+    {"name": "Marvel's Wolverine", "grade": "", "cat": "game", "cash": 19, "voucher": 27, "q": "marvel's wolverine ps5"},
+    {"name": "Death Stranding 2: On the Beach", "grade": "", "cat": "game", "cash": 11, "voucher": 16, "q": "death stranding 2 ps5"},
+    {"name": "God of War Ragnarok (No DLC)", "grade": "", "cat": "game", "cash": 9, "voucher": 13, "q": "god of war ragnarok ps5"},
+    {"name": "God of War Ragnarok (2 Disc) (No DLC)", "grade": "", "cat": "game", "cash": 9, "voucher": 13, "q": "god of war ragnarok ps4"},
+    {"name": "Forza Horizon 6", "grade": "", "cat": "game", "cash": 27, "voucher": 33, "q": "forza horizon 6 xbox series"},
+    {"name": "Forza Horizon 5", "grade": "", "cat": "game", "cash": 12, "voucher": 18, "q": "forza horizon 5 xbox"},
+    {"name": "Super Mario Odyssey", "grade": "", "cat": "game", "cash": 14, "voucher": 20, "q": "super mario odyssey switch"},
+    {"name": "Mario Kart World", "grade": "", "cat": "game", "cash": 38, "voucher": 44, "q": "mario kart world"}
+  ]
+}

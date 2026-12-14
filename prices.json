@@ -1,0 +1,1597 @@
+{
+ "updated": "14 Dec 2026",
+ "items": [
+  {
+   "name": "PlayStation 5 Pro 2TB",
+   "grade": "Boxed",
+   "cash": 711,
+   "voucher": 711,
+   "sells": 900,
+   "q": "ps5 pro",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation 5 Pro 2TB",
+   "grade": "Unboxed",
+   "cash": 703,
+   "voucher": 703,
+   "sells": 890,
+   "q": "ps5 pro",
+   "mz": 0
+  },
+  {
+   "name": "Xbox Series X 1TB Black",
+   "grade": "Unboxed",
+   "cash": 537,
+   "voucher": 537,
+   "sells": 680,
+   "q": "xbox series x 1tb",
+   "mz": 0
+  },
+  {
+   "name": "Xbox Series X All-Digital 1TB White",
+   "grade": "Unboxed",
+   "cash": 521,
+   "voucher": 521,
+   "sells": 0,
+   "q": "xbox series x all digital",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation 5 Slim 1TB (disc)",
+   "grade": "Unboxed",
+   "cash": 489,
+   "voucher": 489,
+   "sells": 620,
+   "q": "ps5 slim disc",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation 5 original 825GB (disc)",
+   "grade": "Unboxed",
+   "cash": 474,
+   "voucher": 474,
+   "sells": 600,
+   "q": "ps5 disc console",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation 5 Slim Digital 1TB",
+   "grade": "Unboxed",
+   "cash": 466,
+   "voucher": 466,
+   "sells": 590,
+   "q": "ps5 slim digital 1tb",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation 5 Slim Digital 825GB",
+   "grade": "Unboxed",
+   "cash": 450,
+   "voucher": 450,
+   "sells": 570,
+   "q": "ps5 slim digital",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation 5 original Digital 825GB",
+   "grade": "Unboxed",
+   "cash": 450,
+   "voucher": 450,
+   "sells": 0,
+   "q": "ps5 digital edition console",
+   "mz": 0
+  },
+  {
+   "name": "Nintendo Switch 2 256GB",
+   "grade": "Boxed",
+   "cash": 269,
+   "voucher": 288,
+   "sells": 390,
+   "q": "nintendo switch 2 console",
+   "mz": 0
+  },
+  {
+   "name": "Nintendo Switch 2 256GB",
+   "grade": "Unboxed / marked",
+   "cash": 230,
+   "voucher": 266,
+   "sells": 0,
+   "q": "nintendo switch 2 console",
+   "mz": 0
+  },
+  {
+   "name": "Nintendo Switch OLED 64GB",
+   "grade": "Unboxed",
+   "cash": 105,
+   "voucher": 149,
+   "sells": 230,
+   "q": "switch oled console",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck OLED 512GB",
+   "grade": "B Good",
+   "cash": 372,
+   "voucher": 432,
+   "sells": 600,
+   "q": "steam deck oled 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck OLED 512GB",
+   "grade": "C Working",
+   "cash": 341,
+   "voucher": 396,
+   "sells": 0,
+   "q": "steam deck oled 512gb",
+   "mz": 0
+  },
+  {
+   "name": "iPhone 14 Plus 128GB Unlocked",
+   "grade": "B Good",
+   "cash": 158,
+   "voucher": 205,
+   "sells": 360,
+   "q": "iphone 14 plus 128gb",
+   "mz": 0
+  },
+  {
+   "name": "iPhone 14 128GB Unlocked",
+   "grade": "B Good",
+   "cash": 149,
+   "voucher": 193,
+   "sells": 340,
+   "q": "iphone 14 128gb",
+   "mz": 155
+  },
+  {
+   "name": "iPhone 14 128GB Unlocked",
+   "grade": "C Working",
+   "cash": 118,
+   "voucher": 153,
+   "sells": 270,
+   "q": "iphone 14 128gb",
+   "mz": 155
+  },
+  {
+   "name": "iPhone 13 Pro 128GB Unlocked",
+   "grade": "B Good",
+   "cash": 149,
+   "voucher": 193,
+   "sells": 340,
+   "q": "iphone 13 pro 128gb",
+   "mz": 0
+  },
+  {
+   "name": "iPhone 13 128GB Unlocked",
+   "grade": "B Good",
+   "cash": 123,
+   "voucher": 159,
+   "sells": 280,
+   "q": "iphone 13 128gb",
+   "mz": 130
+  },
+  {
+   "name": "iPad Air 10.9\" M1 (5th gen) 256GB WiFi",
+   "grade": "B Good",
+   "cash": 260,
+   "voucher": 302,
+   "sells": 420,
+   "q": "ipad air 5th generation 256gb",
+   "mz": 0
+  },
+  {
+   "name": "iPad Air 10.9\" M1 (5th gen) 256GB WiFi",
+   "grade": "C Working",
+   "cash": 235,
+   "voucher": 273,
+   "sells": 380,
+   "q": "ipad air 5th generation 256gb",
+   "mz": 0
+  },
+  {
+   "name": "iPad Pro 12.9\" 4th gen (2020) 128GB WiFi",
+   "grade": "B Good",
+   "cash": 220,
+   "voucher": 293,
+   "sells": 440,
+   "q": "ipad pro 12.9 2020 128gb",
+   "mz": 0
+  },
+  {
+   "name": "iPad Pro 12.9\" 4th gen (2020) 128GB WiFi",
+   "grade": "C Working",
+   "cash": 205,
+   "voucher": 273,
+   "sells": 410,
+   "q": "ipad pro 12.9 2020 128gb",
+   "mz": 0
+  },
+  {
+   "name": "iPad 8th gen 10.2\" (2020) 32GB WiFi",
+   "grade": "B Good",
+   "cash": 102,
+   "voucher": 124,
+   "sells": 180,
+   "q": "ipad 8th generation 32gb",
+   "mz": 0
+  },
+  {
+   "name": "iPad 8th gen 10.2\" (2020) 32GB WiFi",
+   "grade": "C Working",
+   "cash": 91,
+   "voucher": 110,
+   "sells": 160,
+   "q": "ipad 8th generation 32gb",
+   "mz": 0
+  },
+  {
+   "name": "MacBook Air M1 8GB 256GB",
+   "grade": "B Good",
+   "cash": 282,
+   "voucher": 327,
+   "sells": 455,
+   "q": "macbook air m1 256gb",
+   "mz": 0
+  },
+  {
+   "name": "MacBook Air M1 8GB 256GB",
+   "grade": "C Working",
+   "cash": 248,
+   "voucher": 288,
+   "sells": 400,
+   "q": "macbook air m1 256gb",
+   "mz": 0
+  },
+  {
+   "name": "MacBook Air M1 8GB 128GB",
+   "grade": "B Good",
+   "cash": 263,
+   "voucher": 306,
+   "sells": 425,
+   "q": "macbook air m1 128gb",
+   "mz": 0
+  },
+  {
+   "name": "Mario Kart World (Switch 2)",
+   "grade": "Game",
+   "cash": 38,
+   "voucher": 44,
+   "sells": 0,
+   "q": "mario kart world switch 2",
+   "mz": 0,
+   "shop": 0,
+   "shopName": ""
+  },
+  {
+   "name": "Donkey Kong Bananza (Switch 2)",
+   "grade": "Game",
+   "cash": 20,
+   "voucher": 29,
+   "sells": 0,
+   "q": "donkey kong bananza",
+   "mz": 0,
+   "shop": 0,
+   "shopName": ""
+  },
+  {
+   "name": "Pokémon Legends: Z-A (Switch 2)",
+   "grade": "Game",
+   "cash": 17,
+   "voucher": 24,
+   "sells": 0,
+   "q": "pokemon legends z-a switch 2",
+   "mz": 0,
+   "shop": 0,
+   "shopName": ""
+  },
+  {
+   "name": "Zelda: Tears of the Kingdom (Switch)",
+   "grade": "Game",
+   "cash": 18,
+   "voucher": 25,
+   "sells": 0,
+   "q": "zelda tears of the kingdom",
+   "mz": 0,
+   "shop": 0,
+   "shopName": ""
+  },
+  {
+   "name": "Super Mario Bros. Wonder (Switch)",
+   "grade": "Game",
+   "cash": 15,
+   "voucher": 21,
+   "sells": 0,
+   "q": "super mario bros wonder",
+   "mz": 0,
+   "shop": 0,
+   "shopName": ""
+  },
+  {
+   "name": "Nintendo Switch Lite 32GB",
+   "grade": "Boxed",
+   "cash": 102,
+   "voucher": 124,
+   "sells": 0,
+   "q": "switch lite console",
+   "mz": 0
+  },
+  {
+   "name": "Nintendo Switch Lite 32GB",
+   "grade": "Unboxed",
+   "cash": 69,
+   "voucher": 97,
+   "sells": 0,
+   "q": "switch lite console",
+   "mz": 0
+  },
+  {
+   "name": "Nintendo Switch Lite 32GB",
+   "grade": "Discounted",
+   "cash": 64,
+   "voucher": 91,
+   "sells": 0,
+   "q": "switch lite console",
+   "mz": 0
+  },
+  {
+   "name": "Xbox Series S 512GB",
+   "grade": "Boxed",
+   "cash": 256,
+   "voucher": 310,
+   "sells": 0,
+   "q": "xbox series s 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Xbox Series S 512GB",
+   "grade": "Unboxed",
+   "cash": 245,
+   "voucher": 296,
+   "sells": 0,
+   "q": "xbox series s 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Xbox Series S 512GB",
+   "grade": "Discounted",
+   "cash": 228,
+   "voucher": 276,
+   "sells": 0,
+   "q": "xbox series s 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3 128GB",
+   "grade": "A Mint",
+   "cash": 228,
+   "voucher": 278,
+   "sells": 0,
+   "q": "meta quest 3 128gb",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3 128GB",
+   "grade": "B Good",
+   "cash": 187,
+   "voucher": 227,
+   "sells": 0,
+   "q": "meta quest 3 128gb",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3 128GB",
+   "grade": "C Working",
+   "cash": 170,
+   "voucher": 207,
+   "sells": 0,
+   "q": "meta quest 3 128gb",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3 512GB",
+   "grade": "A Mint",
+   "cash": 250,
+   "voucher": 304,
+   "sells": 0,
+   "q": "meta quest 3 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3 512GB",
+   "grade": "B Good",
+   "cash": 217,
+   "voucher": 264,
+   "sells": 0,
+   "q": "meta quest 3 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3 512GB",
+   "grade": "C Working",
+   "cash": 192,
+   "voucher": 234,
+   "sells": 0,
+   "q": "meta quest 3 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3S 128GB",
+   "grade": "A Mint",
+   "cash": 173,
+   "voucher": 211,
+   "sells": 0,
+   "q": "meta quest 3s",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3S 128GB",
+   "grade": "B Good",
+   "cash": 143,
+   "voucher": 174,
+   "sells": 0,
+   "q": "meta quest 3s",
+   "mz": 0
+  },
+  {
+   "name": "Meta Quest 3S 128GB",
+   "grade": "C Working",
+   "cash": 126,
+   "voucher": 154,
+   "sells": 0,
+   "q": "meta quest 3s",
+   "mz": 0
+  },
+  {
+   "name": "DualSense Edge controller",
+   "grade": "A Mint",
+   "cash": 82,
+   "voucher": 117,
+   "sells": 0,
+   "q": "dualsense edge",
+   "mz": 0
+  },
+  {
+   "name": "DualSense Edge controller",
+   "grade": "B Good",
+   "cash": 73,
+   "voucher": 104,
+   "sells": 0,
+   "q": "dualsense edge",
+   "mz": 0
+  },
+  {
+   "name": "DualSense Edge controller",
+   "grade": "C Working",
+   "cash": 59,
+   "voucher": 84,
+   "sells": 0,
+   "q": "dualsense edge",
+   "mz": 0
+  },
+  {
+   "name": "DualSense Edge 30th Anniversary",
+   "grade": "A Mint",
+   "cash": 233,
+   "voucher": 270,
+   "sells": 0,
+   "q": "dualsense edge 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "DualSense Edge 30th Anniversary",
+   "grade": "B Good",
+   "cash": 159,
+   "voucher": 193,
+   "sells": 0,
+   "q": "dualsense edge 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "DualSense Edge 30th Anniversary",
+   "grade": "C Working",
+   "cash": 148,
+   "voucher": 179,
+   "sells": 0,
+   "q": "dualsense edge 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "Animal Crossing: New Horizons (Switch)",
+   "grade": "Game",
+   "cash": 14,
+   "voucher": 20,
+   "sells": 0,
+   "q": "animal crossing new horizons",
+   "mz": 0
+  },
+  {
+   "name": "Super Smash Bros. Ultimate (Switch)",
+   "grade": "Game",
+   "cash": 16,
+   "voucher": 23,
+   "sells": 0,
+   "q": "super smash bros ultimate",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon Legends: Z-A + Mega Dimension (Switch 2)",
+   "grade": "Game",
+   "cash": 39,
+   "voucher": 48,
+   "sells": 0,
+   "q": "pokemon legends z-a mega dimension",
+   "mz": 0
+  },
+  {
+   "name": "Zelda: Tears of the Kingdom Collector's Edition",
+   "grade": "Game",
+   "cash": 54,
+   "voucher": 65,
+   "sells": 0,
+   "q": "tears of the kingdom collectors edition",
+   "mz": 0
+  },
+  {
+   "name": "Zelda: Tears of the Kingdom (Switch 2 Edition)",
+   "grade": "Game",
+   "cash": 31,
+   "voucher": 37,
+   "sells": 0,
+   "q": "tears of the kingdom switch 2 edition",
+   "mz": 0
+  },
+  {
+   "name": "Super Mario Bros. Wonder (Switch 2 Edition)",
+   "grade": "Game",
+   "cash": 25,
+   "voucher": 35,
+   "sells": 0,
+   "q": "mario wonder switch 2 edition",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Advance SP AGS-101 (backlit)",
+   "grade": "Boxed",
+   "cash": 284,
+   "voucher": 312,
+   "sells": 0,
+   "q": "gameboy advance sp ags-101",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Advance SP AGS-101 (backlit)",
+   "grade": "Unboxed",
+   "cash": 188,
+   "voucher": 218,
+   "sells": 0,
+   "q": "gameboy advance sp ags-101",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Advance SP AGS-101 (backlit)",
+   "grade": "Discounted",
+   "cash": 128,
+   "voucher": 148,
+   "sells": 0,
+   "q": "gameboy advance sp ags-101",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Advance SP AGS-001",
+   "grade": "Boxed",
+   "cash": 91,
+   "voucher": 110,
+   "sells": 0,
+   "q": "gameboy advance sp",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Advance SP AGS-001",
+   "grade": "Unboxed",
+   "cash": 43,
+   "voucher": 61,
+   "sells": 0,
+   "q": "gameboy advance sp",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Advance SP AGS-001",
+   "grade": "Discounted",
+   "cash": 36,
+   "voucher": 52,
+   "sells": 0,
+   "q": "gameboy advance sp",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon Emerald (GBA, UK)",
+   "grade": "Boxed + manual",
+   "cash": 208,
+   "voucher": 240,
+   "sells": 0,
+   "q": "pokemon emerald gba",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon Emerald (GBA, UK)",
+   "grade": "Boxed, no manual",
+   "cash": 176,
+   "voucher": 203,
+   "sells": 0,
+   "q": "pokemon emerald gba",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon Emerald (GBA, UK)",
+   "grade": "Cartridge only",
+   "cash": 96,
+   "voucher": 111,
+   "sells": 0,
+   "q": "pokemon emerald gba",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon HeartGold (DS)",
+   "grade": "Boxed + Pokéwalker",
+   "cash": 139,
+   "voucher": 169,
+   "sells": 0,
+   "q": "pokemon heartgold",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon HeartGold (DS)",
+   "grade": "Boxed, no Pokéwalker",
+   "cash": 74,
+   "voucher": 89,
+   "sells": 0,
+   "q": "pokemon heartgold",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon HeartGold (DS)",
+   "grade": "Game only",
+   "cash": 27,
+   "voucher": 39,
+   "sells": 0,
+   "q": "pokemon heartgold",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon SoulSilver (DS)",
+   "grade": "Boxed + Pokéwalker",
+   "cash": 139,
+   "voucher": 169,
+   "sells": 0,
+   "q": "pokemon soulsilver",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon SoulSilver (DS)",
+   "grade": "Boxed, no Pokéwalker",
+   "cash": 76,
+   "voucher": 93,
+   "sells": 0,
+   "q": "pokemon soulsilver",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon SoulSilver (DS)",
+   "grade": "Game only",
+   "cash": 25,
+   "voucher": 35,
+   "sells": 0,
+   "q": "pokemon soulsilver",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon Platinum (DS)",
+   "grade": "Boxed + manual",
+   "cash": 89,
+   "voucher": 103,
+   "sells": 0,
+   "q": "pokemon platinum ds",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon Platinum (DS)",
+   "grade": "Boxed, no manual",
+   "cash": 74,
+   "voucher": 89,
+   "sells": 0,
+   "q": "pokemon platinum ds",
+   "mz": 0
+  },
+  {
+   "name": "Pokémon Platinum (DS)",
+   "grade": "Game only",
+   "cash": 23,
+   "voucher": 32,
+   "sells": 0,
+   "q": "pokemon platinum ds",
+   "mz": 0
+  },
+  {
+   "name": "GameCube (black or indigo)",
+   "grade": "Boxed",
+   "cash": 108,
+   "voucher": 131,
+   "sells": 0,
+   "q": "gamecube console",
+   "mz": 0
+  },
+  {
+   "name": "GameCube (black or indigo)",
+   "grade": "Unboxed",
+   "cash": 46,
+   "voucher": 65,
+   "sells": 0,
+   "q": "gamecube console",
+   "mz": 0
+  },
+  {
+   "name": "GameCube (black or indigo)",
+   "grade": "Discounted",
+   "cash": 32,
+   "voucher": 45,
+   "sells": 0,
+   "q": "gamecube console",
+   "mz": 0
+  },
+  {
+   "name": "GameCube Pearl White",
+   "grade": "Boxed",
+   "cash": 176,
+   "voucher": 213,
+   "sells": 0,
+   "q": "gamecube pearl white",
+   "mz": 0
+  },
+  {
+   "name": "GameCube Pearl White",
+   "grade": "Unboxed",
+   "cash": 73,
+   "voucher": 104,
+   "sells": 0,
+   "q": "gamecube pearl white",
+   "mz": 0
+  },
+  {
+   "name": "GameCube Pearl White",
+   "grade": "Discounted",
+   "cash": 50,
+   "voucher": 71,
+   "sells": 0,
+   "q": "gamecube pearl white",
+   "mz": 0
+  },
+  {
+   "name": "GameCube Resident Evil 4 Edition",
+   "grade": "Boxed",
+   "cash": 217,
+   "voucher": 251,
+   "sells": 0,
+   "q": "gamecube resident evil 4 edition",
+   "mz": 0
+  },
+  {
+   "name": "GameCube Resident Evil 4 Edition",
+   "grade": "Unboxed",
+   "cash": 136,
+   "voucher": 165,
+   "sells": 0,
+   "q": "gamecube resident evil 4 edition",
+   "mz": 0
+  },
+  {
+   "name": "GameCube Resident Evil 4 Edition",
+   "grade": "Discounted",
+   "cash": 114,
+   "voucher": 138,
+   "sells": 0,
+   "q": "gamecube resident evil 4 edition",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Color",
+   "grade": "Boxed",
+   "cash": 85,
+   "voucher": 103,
+   "sells": 0,
+   "q": "game boy color console",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Color",
+   "grade": "Unboxed",
+   "cash": 41,
+   "voucher": 58,
+   "sells": 0,
+   "q": "game boy color console",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Color",
+   "grade": "Discounted",
+   "cash": 34,
+   "voucher": 48,
+   "sells": 0,
+   "q": "game boy color console",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Color Pikachu Edition",
+   "grade": "Unboxed",
+   "cash": 71,
+   "voucher": 100,
+   "sells": 0,
+   "q": "game boy color pikachu",
+   "mz": 0
+  },
+  {
+   "name": "Game Boy Color Pikachu Edition",
+   "grade": "Discounted",
+   "cash": 59,
+   "voucher": 84,
+   "sells": 0,
+   "q": "game boy color pikachu",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL",
+   "grade": "Boxed",
+   "cash": 148,
+   "voucher": 179,
+   "sells": 0,
+   "q": "new nintendo 2ds xl",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL",
+   "grade": "Unboxed",
+   "cash": 96,
+   "voucher": 136,
+   "sells": 0,
+   "q": "new nintendo 2ds xl",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL",
+   "grade": "Discounted",
+   "cash": 82,
+   "voucher": 117,
+   "sells": 0,
+   "q": "new nintendo 2ds xl",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL Pokéball Edition",
+   "grade": "Boxed",
+   "cash": 224,
+   "voucher": 259,
+   "sells": 0,
+   "q": "2ds xl pokeball edition",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL Pokéball Edition",
+   "grade": "Unboxed",
+   "cash": 142,
+   "voucher": 172,
+   "sells": 0,
+   "q": "2ds xl pokeball edition",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL Pokéball Edition",
+   "grade": "Discounted",
+   "cash": 125,
+   "voucher": 151,
+   "sells": 0,
+   "q": "2ds xl pokeball edition",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL Pikachu Edition",
+   "grade": "Unboxed",
+   "cash": 159,
+   "voucher": 193,
+   "sells": 0,
+   "q": "2ds xl pikachu edition",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL Pikachu Edition",
+   "grade": "Discounted",
+   "cash": 125,
+   "voucher": 151,
+   "sells": 0,
+   "q": "2ds xl pikachu edition",
+   "mz": 0
+  },
+  {
+   "name": "New 2DS XL Animal Crossing Edition",
+   "grade": "Unboxed",
+   "cash": 171,
+   "voucher": 207,
+   "sells": 0,
+   "q": "2ds xl animal crossing edition",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 160GB (2009)",
+   "grade": "B Good",
+   "cash": 124,
+   "voucher": 144,
+   "sells": 0,
+   "q": "ipod classic 160gb",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 160GB (2009)",
+   "grade": "C Working",
+   "cash": 80,
+   "voucher": 93,
+   "sells": 0,
+   "q": "ipod classic 160gb",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 120GB",
+   "grade": "B Good",
+   "cash": 111,
+   "voucher": 129,
+   "sells": 0,
+   "q": "ipod classic 120gb",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 120GB",
+   "grade": "C Working",
+   "cash": 68,
+   "voucher": 79,
+   "sells": 0,
+   "q": "ipod classic 120gb",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 80GB",
+   "grade": "B Good",
+   "cash": 105,
+   "voucher": 122,
+   "sells": 0,
+   "q": "ipod classic 80gb",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 80GB",
+   "grade": "C Working",
+   "cash": 62,
+   "voucher": 72,
+   "sells": 0,
+   "q": "ipod classic 80gb",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 5th gen 30GB",
+   "grade": "B Good",
+   "cash": 80,
+   "voucher": 93,
+   "sells": 0,
+   "q": "ipod video 30gb",
+   "mz": 0
+  },
+  {
+   "name": "iPod Classic 5th gen 30GB",
+   "grade": "C Working",
+   "cash": 55,
+   "voucher": 64,
+   "sells": 0,
+   "q": "ipod video 30gb",
+   "mz": 0
+  },
+  {
+   "name": "DualSense 30th Anniversary controller",
+   "grade": "A Mint",
+   "cash": 85,
+   "voucher": 103,
+   "sells": 0,
+   "q": "dualsense 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "DualSense 30th Anniversary controller",
+   "grade": "B Good",
+   "cash": 68,
+   "voucher": 82,
+   "sells": 0,
+   "q": "dualsense 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "DualSense 30th Anniversary controller",
+   "grade": "C Working",
+   "cash": 57,
+   "voucher": 69,
+   "sells": 0,
+   "q": "dualsense 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "DualSense controller (standard)",
+   "grade": "A Mint",
+   "cash": 31,
+   "voucher": 44,
+   "sells": 0,
+   "q": "dualsense controller",
+   "mz": 0
+  },
+  {
+   "name": "DualSense controller (standard)",
+   "grade": "B Good",
+   "cash": 23,
+   "voucher": 33,
+   "sells": 0,
+   "q": "dualsense controller",
+   "mz": 0
+  },
+  {
+   "name": "DualSense controller (standard)",
+   "grade": "C Working",
+   "cash": 23,
+   "voucher": 32,
+   "sells": 0,
+   "q": "dualsense controller",
+   "mz": 0
+  },
+  {
+   "name": "Scuf Omega controller",
+   "grade": "A Mint",
+   "cash": 119,
+   "voucher": 144,
+   "sells": 0,
+   "q": "scuf omega",
+   "mz": 0
+  },
+  {
+   "name": "Scuf Omega controller",
+   "grade": "B Good",
+   "cash": 87,
+   "voucher": 123,
+   "sells": 0,
+   "q": "scuf omega",
+   "mz": 0
+  },
+  {
+   "name": "Scuf Omega controller",
+   "grade": "C Working",
+   "cash": 78,
+   "voucher": 110,
+   "sells": 0,
+   "q": "scuf omega",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation Portal",
+   "grade": "Boxed",
+   "cash": 111,
+   "voucher": 134,
+   "sells": 0,
+   "q": "playstation portal",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation Portal",
+   "grade": "Unboxed",
+   "cash": 82,
+   "voucher": 117,
+   "sells": 0,
+   "q": "playstation portal",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation Portal",
+   "grade": "Discounted",
+   "cash": 78,
+   "voucher": 110,
+   "sells": 0,
+   "q": "playstation portal",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation Portal 30th Anniversary",
+   "grade": "Boxed",
+   "cash": 148,
+   "voucher": 179,
+   "sells": 0,
+   "q": "playstation portal 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation Portal 30th Anniversary",
+   "grade": "Unboxed",
+   "cash": 142,
+   "voucher": 172,
+   "sells": 0,
+   "q": "playstation portal 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "PlayStation Portal 30th Anniversary",
+   "grade": "Discounted",
+   "cash": 131,
+   "voucher": 158,
+   "sells": 0,
+   "q": "playstation portal 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "PS5 Pro 30th Anniversary 2TB",
+   "grade": "Mint",
+   "cash": 829,
+   "voucher": 829,
+   "sells": 0,
+   "q": "ps5 pro 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "PS5 Pro 30th Anniversary 2TB",
+   "grade": "Boxed",
+   "cash": 790,
+   "voucher": 790,
+   "sells": 0,
+   "q": "ps5 pro 30th anniversary",
+   "mz": 0
+  },
+  {
+   "name": "Switch 2 Zelda 40th Edition",
+   "grade": "Boxed",
+   "cash": 371,
+   "voucher": 371,
+   "sells": 0,
+   "q": "switch 2 zelda 40th edition",
+   "mz": 0
+  },
+  {
+   "name": "Switch 2 Zelda 40th Edition",
+   "grade": "Unboxed",
+   "cash": 317,
+   "voucher": 340,
+   "sells": 0,
+   "q": "switch 2 zelda 40th edition",
+   "mz": 0
+  },
+  {
+   "name": "Switch 2 Zelda 40th Edition",
+   "grade": "Discounted",
+   "cash": 310,
+   "voucher": 333,
+   "sells": 0,
+   "q": "switch 2 zelda 40th edition",
+   "mz": 0
+  },
+  {
+   "name": "Switch OLED Zelda Edition",
+   "grade": "Boxed",
+   "cash": 148,
+   "voucher": 179,
+   "sells": 0,
+   "q": "switch oled zelda edition",
+   "mz": 0
+  },
+  {
+   "name": "Switch OLED Zelda Edition",
+   "grade": "Unboxed",
+   "cash": 101,
+   "voucher": 143,
+   "sells": 0,
+   "q": "switch oled zelda edition",
+   "mz": 0
+  },
+  {
+   "name": "Switch OLED Zelda Edition",
+   "grade": "Discounted",
+   "cash": 92,
+   "voucher": 130,
+   "sells": 0,
+   "q": "switch oled zelda edition",
+   "mz": 0
+  },
+  {
+   "name": "Zelda: Breath of the Wild (Switch 2 Edition)",
+   "grade": "Game",
+   "cash": 31,
+   "voucher": 37,
+   "sells": 0,
+   "q": "breath of the wild switch 2 edition",
+   "mz": 0
+  },
+  {
+   "name": "iPhone 15 128GB Unlocked",
+   "grade": "A Mint",
+   "cash": 294,
+   "voucher": 365,
+   "sells": 0,
+   "q": "iphone 15 128gb",
+   "mz": 280
+  },
+  {
+   "name": "iPhone 15 128GB Unlocked",
+   "grade": "B Good",
+   "cash": 234,
+   "voucher": 291,
+   "sells": 0,
+   "q": "iphone 15 128gb",
+   "mz": 240
+  },
+  {
+   "name": "iPhone 15 128GB Unlocked",
+   "grade": "C Working",
+   "cash": 194,
+   "voucher": 241,
+   "sells": 0,
+   "q": "iphone 15 128gb",
+   "mz": 240
+  },
+  {
+   "name": "iPad 9th gen 64GB Wi-Fi",
+   "grade": "A Mint",
+   "cash": 185,
+   "voucher": 214,
+   "sells": 0,
+   "q": "ipad 9th generation 64gb",
+   "mz": 90
+  },
+  {
+   "name": "iPad 9th gen 64GB Wi-Fi",
+   "grade": "B Good",
+   "cash": 153,
+   "voucher": 177,
+   "sells": 0,
+   "q": "ipad 9th generation 64gb",
+   "mz": 0
+  },
+  {
+   "name": "iPad 9th gen 64GB Wi-Fi",
+   "grade": "C Working",
+   "cash": 140,
+   "voucher": 162,
+   "sells": 0,
+   "q": "ipad 9th generation 64gb",
+   "mz": 0
+  },
+  {
+   "name": "iPad Pro 12.9 3rd gen 64GB Wi-Fi",
+   "grade": "A Mint",
+   "cash": 190,
+   "voucher": 253,
+   "sells": 0,
+   "q": "ipad pro 12.9 3rd generation",
+   "mz": 0
+  },
+  {
+   "name": "iPad Pro 12.9 3rd gen 64GB Wi-Fi",
+   "grade": "B Good",
+   "cash": 170,
+   "voucher": 226,
+   "sells": 0,
+   "q": "ipad pro 12.9 3rd generation",
+   "mz": 0
+  },
+  {
+   "name": "iPad Pro 12.9 3rd gen 64GB Wi-Fi",
+   "grade": "C Working",
+   "cash": 135,
+   "voucher": 180,
+   "sells": 0,
+   "q": "ipad pro 12.9 3rd generation",
+   "mz": 0
+  },
+  {
+   "name": "Nintendo Switch (standard) 32GB",
+   "grade": "Boxed",
+   "cash": 131,
+   "voucher": 158,
+   "sells": 0,
+   "q": "nintendo switch console",
+   "mz": 75
+  },
+  {
+   "name": "Nintendo Switch (standard) 32GB",
+   "grade": "Unboxed",
+   "cash": 87,
+   "voucher": 123,
+   "sells": 0,
+   "q": "nintendo switch console",
+   "mz": 75
+  },
+  {
+   "name": "Nintendo Switch (standard) 32GB",
+   "grade": "Discounted",
+   "cash": 78,
+   "voucher": 110,
+   "sells": 0,
+   "q": "nintendo switch console",
+   "mz": 50
+  },
+  {
+   "name": "Steam Deck LCD 64GB",
+   "grade": "A Mint",
+   "cash": 254,
+   "voucher": 295,
+   "sells": 0,
+   "q": "steam deck 64gb",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck LCD 64GB",
+   "grade": "B Good",
+   "cash": 210,
+   "voucher": 244,
+   "sells": 0,
+   "q": "steam deck 64gb",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck LCD 64GB",
+   "grade": "C Working",
+   "cash": 186,
+   "voucher": 216,
+   "sells": 0,
+   "q": "steam deck 64gb",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck LCD 512GB",
+   "grade": "B Good",
+   "cash": 279,
+   "voucher": 324,
+   "sells": 0,
+   "q": "steam deck 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck LCD 512GB",
+   "grade": "C Working",
+   "cash": 241,
+   "voucher": 280,
+   "sells": 0,
+   "q": "steam deck 512gb",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck OLED 1TB",
+   "grade": "A Mint",
+   "cash": 527,
+   "voucher": 612,
+   "sells": 0,
+   "q": "steam deck oled 1tb",
+   "mz": 0
+  },
+  {
+   "name": "Steam Deck OLED 1TB",
+   "grade": "B Good",
+   "cash": 415,
+   "voucher": 482,
+   "sells": 0,
+   "q": "steam deck oled 1tb",
+   "mz": 0
+  },
+  {
+   "name": "AirPods Max (USB-C)",
+   "grade": "A Mint",
+   "cash": 213,
+   "voucher": 248,
+   "sells": 0,
+   "q": "airpods max usb-c",
+   "mz": 0
+  },
+  {
+   "name": "AirPods Max (USB-C)",
+   "grade": "B Good",
+   "cash": 164,
+   "voucher": 190,
+   "sells": 0,
+   "q": "airpods max usb-c",
+   "mz": 0
+  },
+  {
+   "name": "AirPods Max (USB-C)",
+   "grade": "C Working",
+   "cash": 120,
+   "voucher": 140,
+   "sells": 0,
+   "q": "airpods max usb-c",
+   "mz": 0
+  },
+  {
+   "name": "AirPods Max (Lightning)",
+   "grade": "B Good",
+   "cash": 145,
+   "voucher": 169,
+   "sells": 0,
+   "q": "airpods max",
+   "mz": 0
+  },
+  {
+   "name": "AirPods Max (Lightning)",
+   "grade": "C Working",
+   "cash": 114,
+   "voucher": 133,
+   "sells": 0,
+   "q": "airpods max",
+   "mz": 0
+  },
+  {
+   "name": "PS4 Pro 1TB",
+   "grade": "Boxed",
+   "cash": 133,
+   "voucher": 162,
+   "sells": 0,
+   "q": "ps4 pro 1tb",
+   "mz": 0
+  },
+  {
+   "name": "PS4 Pro 1TB",
+   "grade": "Unboxed",
+   "cash": 80,
+   "voucher": 113,
+   "sells": 0,
+   "q": "ps4 pro 1tb",
+   "mz": 0
+  },
+  {
+   "name": "PS4 Pro 1TB",
+   "grade": "Discounted",
+   "cash": 75,
+   "voucher": 107,
+   "sells": 0,
+   "q": "ps4 pro 1tb",
+   "mz": 0
+  },
+  {
+   "name": "PS4 Pro Spider-Man Edition (red)",
+   "grade": "Unboxed",
+   "cash": 171,
+   "voucher": 207,
+   "sells": 0,
+   "q": "ps4 pro spider-man",
+   "mz": 0
+  },
+  {
+   "name": "PS4 Pro Star Wars / Last of Us 2 Edition",
+   "grade": "Boxed",
+   "cash": 156,
+   "voucher": 189,
+   "sells": 0,
+   "q": "ps4 pro limited edition",
+   "mz": 0
+  },
+  {
+   "name": "PS4 Pro Star Wars / Last of Us 2 Edition",
+   "grade": "Unboxed",
+   "cash": 108,
+   "voucher": 131,
+   "sells": 0,
+   "q": "ps4 pro limited edition",
+   "mz": 0
+  },
+  {
+   "name": "Apple Watch Ultra 2 49mm",
+   "grade": "A Mint",
+   "cash": 154,
+   "voucher": 217,
+   "sells": 0,
+   "q": "apple watch ultra 2",
+   "mz": 190
+  },
+  {
+   "name": "Apple Watch Ultra 2 49mm",
+   "grade": "B Good",
+   "cash": 115,
+   "voucher": 162,
+   "sells": 0,
+   "q": "apple watch ultra 2",
+   "mz": 150
+  },
+  {
+   "name": "Apple Watch Ultra 2 49mm",
+   "grade": "C Working",
+   "cash": 108,
+   "voucher": 152,
+   "sells": 0,
+   "q": "apple watch ultra 2",
+   "mz": 150
+  },
+  {
+   "name": "Apple Watch Ultra 2 Hermès",
+   "grade": "A Mint",
+   "cash": 253,
+   "voucher": 357,
+   "sells": 0,
+   "q": "apple watch ultra 2 hermes",
+   "mz": 0
+  },
+  {
+   "name": "Apple Watch Ultra 2 Hermès",
+   "grade": "B Good",
+   "cash": 230,
+   "voucher": 325,
+   "sells": 0,
+   "q": "apple watch ultra 2 hermes",
+   "mz": 0
+  },
+  {
+   "name": "Apple Watch Ultra 2 Hermès",
+   "grade": "C Working",
+   "cash": 207,
+   "voucher": 292,
+   "sells": 0,
+   "q": "apple watch ultra 2 hermes",
+   "mz": 0
+  },
+  {
+   "name": "iPhone 14 128GB, cracked screen or back",
+   "grade": "Mazuma Faulty",
+   "cash": 75,
+   "voucher": 0,
+   "sells": 0,
+   "q": "iphone 14 cracked",
+   "mz": 0,
+   "buyer": "Mazuma"
+  },
+  {
+   "name": "iPhone 13 128GB, cracked screen or back",
+   "grade": "Mazuma Faulty",
+   "cash": 40,
+   "voucher": 0,
+   "sells": 0,
+   "q": "iphone 13 cracked",
+   "mz": 0,
+   "buyer": "Mazuma"
+  },
+  {
+   "name": "iPhone 14 128GB, dented or scuffed (works)",
+   "grade": "Mazuma Good",
+   "cash": 155,
+   "voucher": 0,
+   "sells": 0,
+   "q": "iphone 14",
+   "mz": 0,
+   "buyer": "Mazuma"
+  },
+  {
+   "name": "iPhone 13 128GB, dented or scuffed (works)",
+   "grade": "Mazuma Good",
+   "cash": 130,
+   "voucher": 0,
+   "sells": 0,
+   "q": "iphone 13",
+   "mz": 0,
+   "buyer": "Mazuma"
+  },
+  {
+   "name": "Xbox Series S 512GB, scratched or dented (no cracks)",
+   "grade": "CeX Discounted",
+   "cash": 228,
+   "voucher": 276,
+   "sells": 0,
+   "q": "xbox series s",
+   "mz": 0,
+   "buyer": "CeX"
+  },
+  {
+   "name": "Nintendo Switch, scratched or scuffed (no cracks)",
+   "grade": "CeX Discounted",
+   "cash": 78,
+   "voucher": 110,
+   "sells": 0,
+   "q": "nintendo switch",
+   "mz": 0,
+   "buyer": "CeX"
+  }
+ ],
+ "mz_checked": "14 Dec 2026"
+}
