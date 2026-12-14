@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Flip finder HUD
 // @namespace    flipfinder
-// @version      2.8
+// @version      2.9
 // @description  Profit badges on Vinted and Facebook Marketplace listings, using Flip finder's CeX prices.
 // @match        https://www.vinted.co.uk/*
 // @match        https://vinted.co.uk/*
@@ -43,7 +43,7 @@ function match(title){
    pool.sort((a,b)=>(value(a)||{lo:{v:1e9}}).lo.v-(value(b)||{lo:{v:1e9}}).lo.v);const r=pool[0];r._vague=true;return r}
   pool.sort((a,b)=>(value(a)||{lo:{v:1e9}}).lo.v-(value(b)||{lo:{v:1e9}}).lo.v);return pool[0];
 }
-function value(it){const g=it.g.map(r=>({g:r[0],v:Math.max(r[1]||0,r[2]||0,r[3]||0),cex:r[1]||0,mz:r[2]||0,mm:r[3]||0})).filter(r=>r.v>0);if(!g.length)return null;g.sort((a,b)=>a.v-b.v);return{lo:g[0],hi:g[g.length-1],all:g}}
+function value(it){const g=it.g.map(r=>({g:r[0],v:Math.max(r[1]||0,r[2]||0,r[3]||0,r[4]||0),cex:r[1]||0,mz:r[2]||0,mm:r[3]||0,bm:r[4]||0})).filter(r=>r.v>0);if(!g.length)return null;g.sort((a,b)=>a.v-b.v);return{lo:g[0],hi:g[g.length-1],all:g}}
 const site=()=>location.hostname.includes("facebook")?"fb":"vinted";
 const cost=p=>site()==="vinted"?p+p*FEE+FIXED+POST:p;
 const ACCW=/\b(joy-con|joy-cons|controller|controllers|gamepad|dock|box|carry(ing)?\s*case|travel\s*case|hard\s*case|case|cases|cover|covers|shell|skin|skins|decal|sticker|screen\s*protectors?|tempered\s*glass|protector|grip|grips|thumb\s*grips?|stand|holder|mount|charging\s*(station|dock|stand)|charger|cable|lead|adapter|bag|pouch|sleeve|strap|lanyard|stylus|keyboard|headset|headphones?|amiibo|figure|plush|poster|guide|manual|box\s*only|empty\s*box|game\s*card\s*case|cartridge\s*case|wheel|steering|mario\s*kart\s*wheel|accessor(y|ies)|kit|bundle\s*of\s*accessories)\b/i;
@@ -82,7 +82,7 @@ function logMiss(t){try{t=String(t).replace(/\s+/g," ").trim().slice(0,90);if(!t
 const maxBuy=(v,post)=>{const x=site()==="vinted"?(v-(post||POST)-FIXED-GREEN)/(1+FEE):v-GREEN;return Math.floor(x)};
 const viewerOpen=()=>{try{if(window.visualViewport&&visualViewport.scale>1.08)return true;const d=document.querySelector('[role="dialog"], [aria-modal="true"]');return !!(d&&d.offsetWidth>0&&d.querySelector("img"))}catch(e){return false}};
 const showP=el=>{if(el)el.style.display=viewerOpen()?"none":""};
-const best=r=>[["CeX",r.cex],["Mazuma",r.mz],["musicMagpie",r.mm]].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];
+const best=r=>[["CeX",r.cex],["Mazuma",r.mz],["musicMagpie",r.mm],["Back Market",r.bm]].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];
 const F=p=>(p<0?"−£":"£")+Math.abs(p);
 const col=p=>p>=BIG?"#22c55e":p>=GREEN?"#4ade80":p>0?"#fbbf24":"#f87171";
 const css=document.createElement("style");
@@ -214,8 +214,8 @@ function panel(){
     ${A.flags.length?`<div style="color:${A.red?"#f87171":"#fbbf24"};margin-top:4px">${A.flags.map(f=>"⚠ "+f).join("<br>")}</div>`:""}
     ${s.warn?`<div style="color:#fbbf24;margin-top:4px">${s.warn}</div>`:""}
     ${(()=>{const r=lk||s.V.all[0],b=best(r);const mb=maxBuy(r.v+(s.bsum||0)-A.ded,vin?L.post:0);OFFER=A.red?0:(head<GREEN&&mb>0?mb:0);return `<div style="margin-top:6px">${b?`🏆 Best place to sell: <b>${b[0]} £${b[1]}</b>${lk?"":" (worst grade)"}`:""}${A.red?`<br>⛔ Don't offer until the seller confirms the problem above`:head<GREEN&&mb>0?`<br>💬 Offer <b>£${mb}</b> (type this in Vinted's offer box) → £${GREEN} profit`:head>=GREEN?`<br>✅ Already £${GREEN}+ profit at the asking price`:""}${s.it.drop?`<br><span style="color:#fbbf24">⬇️ CeX price dropped £${s.it.drop} since last week, so it may still be falling</span>`:""}</div>`})()}
-    <table><tr style="opacity:.6"><td>Grade</td><td>CeX</td><td>Mazuma</td><td>mMagpie</td><td>Profit</td></tr>${s.V.all.map(r=>`<tr style="${lk&&r===lk?"background:#2a2a2e;font-weight:700":""}"><td>${r.g}</td><td>${r.cex?"£"+r.cex:"–"}</td><td>${r.mz?"£"+r.mz:"–"}</td><td>${r.mm?"£"+r.mm:"–"}</td><td style="color:${col(P(r))}">${F(P(r))}</td></tr>`).join("")}</table>
-    <div style="font-size:11px;opacity:.7">${vin&&L.incl?`Cost £${realCost.toFixed(2)} = £${L.incl.toFixed(2)} incl. fee + £${(L.post||POST).toFixed(2)} postage. `:""}“–” = not priced yet. Back Market trade-in isn't tracked yet. Prices ${PRICES_DATE}. Check photos and scams in Flip finder before buying.</div>
+    <table><tr style="opacity:.6"><td>Grade</td><td>CeX</td><td>Mazuma</td><td>mMag</td><td>BackM</td><td>Profit</td></tr>${s.V.all.map(r=>`<tr style="${lk&&r===lk?"background:#2a2a2e;font-weight:700":""}"><td>${r.g}</td><td>${r.cex?"£"+r.cex:"–"}</td><td>${r.mz?"£"+r.mz:"–"}</td><td>${r.mm?"£"+r.mm:"–"}</td><td>${r.bm?"£"+r.bm:"–"}</td><td style="color:${col(P(r))}">${F(P(r))}</td></tr>`).join("")}</table>
+    <div style="font-size:11px;opacity:.7">${vin&&L.incl?`Cost £${realCost.toFixed(2)} = £${L.incl.toFixed(2)} incl. fee + £${(L.post||POST).toFixed(2)} postage. `:""}“–” = not priced yet. Prices ${PRICES_DATE}. Check photos and scams in Flip finder before buying.</div>
     <div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
   {const b0=d.querySelector("b");const sum=(b0?b0.textContent:"Flip finder")+(OFFER?` · 💬 offer £${OFFER}`:"");const full=d.innerHTML;
    d.innerHTML=`<div class="ffmini">${sum} <span class="tg"></span></div><div class="fffull">${full}</div>`;
@@ -231,7 +231,7 @@ new MutationObserver(run).observe(document.documentElement,{childList:true,subtr
 window.addEventListener("scroll",run,{passive:true});try{visualViewport.addEventListener("resize",()=>showP(document.getElementById("ffp")))}catch(e){}run();
 function mergePrices(j){try{if(!j||!Array.isArray(j.items))return;const by={};ITEMS.forEach(it=>by[it.n]=it);
  j.items.forEach(r=>{if(!r||!r.name)return;let it=by[r.name];if(!it){it=by[r.name]={n:r.name,c:r.cat==="game"?"game":(r.cat||"other"),q:r.q||r.name,aka:[],g:[]};ITEMS.push(it)}if(+r.prev_cash>+r.cash)it.drop=Math.round(r.prev_cash-r.cash);
-  const row=it.g.find(x=>x[0]===r.grade);const v=[r.grade,+r.cash||0,+r.mz||0,+r.mm||0];if(row){row[1]=v[1]||row[1];row[2]=v[2]||row[2];row[3]=v[3]||row[3]}else it.g.push(v)});
+  const row=it.g.find(x=>x[0]===r.grade);const v=[r.grade,+r.cash||0,+r.mz||0,+r.mm||0,+r.bm||0];if(row){row[1]=v[1]||row[1];row[2]=v[2]||row[2];row[3]=v[3]||row[3];row[4]=v[4]||row[4]||0}else it.g.push(v)});
  if(j.updated)PRICES_DATE=j.updated;buildIdx();document.querySelectorAll("[data-ff]").forEach(a=>{delete a.dataset.ff;const b=a.querySelector(".ffb");if(b)b.remove()});lastPanel="";run()}catch(e){}}
 function loadPrices(){const K="ff_prices",T="ff_prices_t";try{const c=localStorage.getItem(K);if(c)mergePrices(JSON.parse(c));if(c&&Date.now()-(+localStorage.getItem(T)||0)<12*36e5)return}catch(e){}
  const url="https://raw.githubusercontent.com/yftj6sw69j-blip/flip-finder-hud/main/prices.json?t="+Date.now();const ok=t=>{try{const j=JSON.parse(t);localStorage.setItem(K,t);localStorage.setItem(T,Date.now());mergePrices(j)}catch(e){}};
