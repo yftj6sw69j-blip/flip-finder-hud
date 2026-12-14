@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Flip finder HUD
 // @namespace    flipfinder
-// @version      3.3
+// @version      3.4
 // @description  Profit badges on Vinted, Facebook Marketplace, eBay, Gumtree and any other UK shopping site, using Flip finder's CeX prices.
 // @match        *://*/*
 // @exclude      *://claude.ai/*
@@ -154,7 +154,7 @@ function badge(host,s){
   if(getComputedStyle(host).position==="static")host.style.position="relative";
   const b=document.createElement("div");b.className="ffb";
   b.style.border="2px solid "+col(s.lo);
-  b.innerHTML=`<span style="color:${col(s.lo)}">${s.warn&&s.warn[0]==="❓"?"❓ ":""}${F(s.lo)}${s.hi>s.lo?" to "+F(s.hi):""}</span> ${s.lo>=BIG&&!s.warn?"🔥":""}<small>${(s.amb?s.it.n.replace(/\s*\d+\s?(GB|TB)\b/i,"").split(" (")[0]+(s.it.c==="game"?" (platform?)":" (storage?)"):s.it.n).slice(0,34)}${s.it.drop?" ⬇️£"+s.it.drop:""}${s.lo<GREEN&&maxBuy(s.V.lo.v+(s.bsum||0))>0?"<br>💬 offer £"+maxBuy(s.V.lo.v+(s.bsum||0)):""}${s.warn?"<br>"+s.warn:""}</small>`;
+  b.innerHTML=`<span style="color:${col(s.lo)}">${s.warn&&s.warn[0]==="❓"?"❓ ":""}${F(s.lo)}${s.hi>s.lo?" to "+F(s.hi):""}</span> ${s.lo>=BIG&&!s.warn?"🔥":""}<small>${(s.amb?s.it.n.replace(/\s*\d+\s?(GB|TB)\b/i,"").split(" (")[0]+(s.it.c==="game"?" (platform?)":" (storage?)"):s.it.n).slice(0,34)}${s.it.drop?" ⬇️£"+s.it.drop:""}${s.lo<GREEN&&maxBuy(s.V.lo.v+(s.bsum||0))>=s.price*0.5?"<br>💬 offer £"+maxBuy(s.V.lo.v+(s.bsum||0)):s.lo<0?"<br>⏭ skip: only worth it under £"+Math.max(0,maxBuy(s.V.lo.v+(s.bsum||0))):""}${s.warn?"<br>"+s.warn:""}</small>`;
   put(host,b);
 }
 function scanVinted(){
@@ -287,7 +287,7 @@ function panel(){
     ${A.tablet?`<div style="margin-top:4px">CeX also buys the console on its own: <b>£${A.tablet}</b> → ${F(Math.round(A.tablet-realCost))} as-is.</div>`:""}
     ${A.flags.length?`<div style="color:${A.red?"#f87171":"#fbbf24"};margin-top:4px">${A.flags.map(f=>"⚠ "+f).join("<br>")}</div>`:""}
     ${s.warn?`<div style="color:#fbbf24;margin-top:4px">${s.warn}</div>`:""}
-    ${(()=>{const r=lk||s.V.all[0],b=best(r);const mb=maxBuy(r.v+(s.bsum||0)-A.ded,vin||site()==="ebay"?L.post:0);OFFER=A.red?0:(head<GREEN&&mb>0?mb:0);return `<div style="margin-top:6px">${b?`🏆 Best place to sell: <b>${b[0]} £${b[1]}</b>${lk?"":" (worst grade)"}`:""}${A.red?`<br>⛔ Don't offer until the seller confirms the problem above`:head<GREEN&&mb>0?`<br>💬 Offer <b>£${mb}</b> (${vin?"type this in Vinted's offer box":site()==="ebay"?"use Make offer, or this is your max bid":"your max price"}) → £${GREEN} profit`:head>=GREEN?`<br>✅ Already £${GREEN}+ profit at the asking price`:""}${s.it.drop?`<br><span style="color:#fbbf24">⬇️ CeX price dropped £${s.it.drop} since last week, so it may still be falling</span>`:""}</div>`})()}
+    ${(()=>{const r=lk||s.V.all[0],b=best(r);const mb=maxBuy(r.v+(s.bsum||0)-A.ded,vin||site()==="ebay"?L.post:0);const real=mb>=s.price*0.5;OFFER=A.red||!real?0:(head<GREEN&&mb>0?mb:0);return `<div style="margin-top:6px">${b?`🏆 Best place to sell: <b>${b[0]} £${b[1]}</b>${lk?"":" (worst grade)"}`:""}${A.red?`<br>⛔ Don't offer until the seller confirms the problem above`:head<GREEN&&mb>0&&real?`<br>💬 Offer <b>£${mb}</b> (${vin?"type this in Vinted's offer box":site()==="ebay"?"use Make offer, or this is your max bid":"your max price"}) → £${GREEN} profit`:head<GREEN?`<br>⏭ Skip it: CeX pays £${r.v}, so it only works under £${Math.max(0,mb)}, too far below the asking price to offer`:head>=GREEN?`<br>✅ Already £${GREEN}+ profit at the asking price`:""}${s.it.drop?`<br><span style="color:#fbbf24">⬇️ CeX price dropped £${s.it.drop} since last week, so it may still be falling</span>`:""}</div>`})()}
     <table><tr style="opacity:.6"><td>Grade</td><td>CeX</td><td>Mazuma</td><td>mMag</td><td>BackM</td><td>Profit</td></tr>${s.V.all.map(r=>`<tr style="${lk&&r===lk?"background:#2a2a2e;font-weight:700":""}"><td>${r.g}</td><td>${r.cex?"£"+r.cex:"–"}</td><td>${r.mz?"£"+r.mz:"–"}</td><td>${r.mm?"£"+r.mm:"–"}</td><td>${r.bm?"£"+r.bm:"–"}</td><td style="color:${col(P(r))}">${F(P(r))}</td></tr>`).join("")}</table>
     <div style="font-size:11px;opacity:.7">${vin&&L.incl?`Cost £${realCost.toFixed(2)} = £${L.incl.toFixed(2)} incl. fee + £${(L.post||POST).toFixed(2)} postage. `:""}“–” = not priced yet. Prices ${PRICES_DATE}. Check photos and scams in Flip finder before buying.</div>
     <div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
