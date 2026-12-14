@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Flip finder HUD
 // @namespace    flipfinder
-// @version      2.7
+// @version      2.8
 // @description  Profit badges on Vinted and Facebook Marketplace listings, using Flip finder's CeX prices.
 // @match        https://www.vinted.co.uk/*
 // @match        https://vinted.co.uk/*
@@ -79,7 +79,9 @@ const KEYCARD=/\b(game[- ]?key[- ]?card|key[- ]?card|download code|code in (a |t
 const MISSK="ff_misses";
 const MISSEEN=new Set();
 function logMiss(t){try{t=String(t).replace(/\s+/g," ").trim().slice(0,90);if(!t||MISSEEN.has(t.toLowerCase()))return;MISSEEN.add(t.toLowerCase());const m=JSON.parse(localStorage.getItem(MISSK)||"{}");const k=t.toLowerCase();if(!m[k])m[k]={t,n:0,s:0};m[k].n++;m[k].d=Date.now();localStorage.setItem(MISSK,JSON.stringify(m));missBtn()}catch(e){}}
-const maxBuy=v=>{const x=site()==="vinted"?(v-POST-FIXED-GREEN)/(1+FEE):v-GREEN;return Math.floor(x)};
+const maxBuy=(v,post)=>{const x=site()==="vinted"?(v-(post||POST)-FIXED-GREEN)/(1+FEE):v-GREEN;return Math.floor(x)};
+const viewerOpen=()=>{try{if(window.visualViewport&&visualViewport.scale>1.08)return true;const d=document.querySelector('[role="dialog"], [aria-modal="true"]');return !!(d&&d.offsetWidth>0&&d.querySelector("img"))}catch(e){return false}};
+const showP=el=>{if(el)el.style.display=viewerOpen()?"none":""};
 const best=r=>[["CeX",r.cex],["Mazuma",r.mz],["musicMagpie",r.mm]].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];
 const F=p=>(p<0?"−£":"£")+Math.abs(p);
 const col=p=>p>=BIG?"#22c55e":p>=GREEN?"#4ade80":p>0?"#fbbf24":"#f87171";
@@ -89,6 +91,7 @@ css.textContent=`.ffb{position:absolute;left:4px;bottom:4px;z-index:50;font:700 
 #ffp{position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:rgba(14,14,17,.97);color:#f4f4f5;font:14px/1.35 -apple-system,system-ui,sans-serif;border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.5);border:2px solid #333}
 #ffp b.big{font-size:22px}#ffp table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}#ffp td{padding:2px 4px;border-bottom:1px solid #2a2a2e}
 #ffp .row{display:flex;gap:8px;margin-top:8px}#ffp button{flex:1;border:0;border-radius:10px;padding:9px;font:700 13px system-ui;background:#ff5a47;color:#fff}#ffp button.alt{background:#2a2a2e}
+#ffp.min{left:auto;right:8px;max-width:80%;padding:7px 12px;border-radius:20px;font-size:13px}#ffp.min .fffull{display:none}#ffp .ffmini{font-weight:700;cursor:pointer}#ffp:not(.min) .ffmini{font-size:12px;opacity:.7;margin-bottom:4px}#ffp .ffmini .tg{opacity:.7;font-weight:500;margin-left:6px}
 #ffp .x{position:absolute;right:10px;top:6px;background:none;color:#aaa;flex:none;padding:4px;font-size:18px}`;
 document.head.appendChild(css);
 const parsePrice=t=>{const m=String(t).match(/£\s?(\d{1,4}(?:[.,]\d{2})?)/);return m?parseFloat(m[1].replace(",",".")):0};
@@ -100,7 +103,7 @@ function badge(host,s){
   if(getComputedStyle(host).position==="static")host.style.position="relative";
   const b=document.createElement("div");b.className="ffb";
   b.style.border="2px solid "+col(s.lo);
-  b.innerHTML=`<span style="color:${col(s.lo)}">${s.warn&&s.warn[0]==="❓"?"❓ ":""}${F(s.lo)}${s.hi>s.lo?" to "+F(s.hi):""}</span> ${s.lo>=BIG&&!s.warn?"🔥":""}<small>${s.it.n.slice(0,34)}${s.it.drop?" ⬇️£"+s.it.drop:""}${s.lo<GREEN&&maxBuy(s.V.lo.v+(s.bsum||0))>0?"<br>💬 offer ≤ £"+maxBuy(s.V.lo.v+(s.bsum||0)):""}${s.warn?"<br>"+s.warn:""}</small>`;
+  b.innerHTML=`<span style="color:${col(s.lo)}">${s.warn&&s.warn[0]==="❓"?"❓ ":""}${F(s.lo)}${s.hi>s.lo?" to "+F(s.hi):""}</span> ${s.lo>=BIG&&!s.warn?"🔥":""}<small>${s.it.n.slice(0,34)}${s.it.drop?" ⬇️£"+s.it.drop:""}${s.lo<GREEN&&maxBuy(s.V.lo.v+(s.bsum||0))>0?"<br>💬 offer £"+maxBuy(s.V.lo.v+(s.bsum||0)):""}${s.warn?"<br>"+s.warn:""}</small>`;
   host.appendChild(b);
 }
 function scanVinted(){
@@ -181,7 +184,7 @@ function assess(it,L,price){
    else if(out.boxed===false)out.grade=names.find(g=>/unboxed/i.test(g))||null;}
   return out;
 }
-let lastPanel="";
+let lastPanel="",OFFER=0;
 function panel(){
   const url=location.href;const isItem=/vinted\.co\.uk\/items\/\d+/.test(url)||/marketplace\/item\//.test(url);
   const old=document.getElementById("ffp");
@@ -190,7 +193,7 @@ function panel(){
   const title=(h1&&h1.innerText||document.title||"")+" "+(url.match(/items\/\d+-([^/?#]+)/)||["",""])[1].replace(/-/g," ");
   let pr=0;const pe=document.querySelector('[data-testid*="item-price"], [data-testid*=price]');if(pe)pr=parsePrice(pe.innerText);
   if(!pr){const t=document.body.innerText.slice(0,4000);pr=parsePrice(t)}
-  if(old)old.style.display="none";const L0=readListing();const key=url+"|"+pr+"|"+L0.txt.length;if(key===lastPanel&&old){old.style.display="";return}lastPanel=key;if(old)old.remove();
+  if(old)old.style.display="none";const L0=readListing();const key=url+"|"+pr+"|"+L0.txt.length;if(key===lastPanel&&old){showP(old);return}lastPanel=key;if(old)old.remove();
   const L=L0;const bc=(L0.txt.match(/Video games & consoles\s*\/\s*([A-Za-z &]+)/)||[])[1]||"";FORCE=/^\s*Consoles/i.test(bc)?"console":/^\s*Video games/i.test(bc)?"game":null;let s=score(title,pr);FORCE=null;if(s&&s.acc&&/^\s*Consoles/i.test(bc))s.acc=false;if(/^\s*Accessor/i.test(bc)&&s&&!s.game)s.acc=true;const d=document.createElement("div");d.id="ffp";
   if(s&&s.key){logMiss(s.it.n+" (Game-Key Card)");d.innerHTML=`<button class="x" aria-label="Close">×</button><b>🔑 Game-key card</b><br><span style="opacity:.8">The box holds a download code, not the full game, so CeX pays less than for the cartridge (${s.it.n}). It's logged, and tonight's catalogue run will look up the key-card price.</span><div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
   else if(s&&s.game){if(s.title)logMiss(s.title);d.innerHTML=`<button class="x" aria-label="Close">×</button><b>🎮 A game that isn't on your list yet</b><br><span style="opacity:.8">Logged. Send your misses (📤 button) and the nightly run prices it. Until then, screenshot it and check in Flip finder.</span><div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
@@ -210,17 +213,22 @@ function panel(){
     ${A.tablet?`<div style="margin-top:4px">CeX also buys the console on its own: <b>£${A.tablet}</b> → ${F(Math.round(A.tablet-realCost))} as-is.</div>`:""}
     ${A.flags.length?`<div style="color:${A.red?"#f87171":"#fbbf24"};margin-top:4px">${A.flags.map(f=>"⚠ "+f).join("<br>")}</div>`:""}
     ${s.warn?`<div style="color:#fbbf24;margin-top:4px">${s.warn}</div>`:""}
-    ${(()=>{const r=lk||s.V.all[0],b=best(r);const mb=Math.floor(((r.v+(s.bsum||0)-A.ded)-(vin&&L.incl?(L.post||POST):POST+FIXED)-GREEN)/(vin?1+FEE:1));return `<div style="margin-top:6px">${b?`🏆 Best place to sell: <b>${b[0]} £${b[1]}</b>${lk?"":" (worst grade)"}`:""}${head<GREEN&&mb>0?`<br>💬 Offer up to <b>£${mb}</b> to make £${GREEN}+ profit`:""}${s.it.drop?`<br><span style="color:#fbbf24">⬇️ CeX price dropped £${s.it.drop} since last week, so it may still be falling</span>`:""}</div>`})()}
+    ${(()=>{const r=lk||s.V.all[0],b=best(r);const mb=maxBuy(r.v+(s.bsum||0)-A.ded,vin?L.post:0);OFFER=A.red?0:(head<GREEN&&mb>0?mb:0);return `<div style="margin-top:6px">${b?`🏆 Best place to sell: <b>${b[0]} £${b[1]}</b>${lk?"":" (worst grade)"}`:""}${A.red?`<br>⛔ Don't offer until the seller confirms the problem above`:head<GREEN&&mb>0?`<br>💬 Offer <b>£${mb}</b> (type this in Vinted's offer box) → £${GREEN} profit`:head>=GREEN?`<br>✅ Already £${GREEN}+ profit at the asking price`:""}${s.it.drop?`<br><span style="color:#fbbf24">⬇️ CeX price dropped £${s.it.drop} since last week, so it may still be falling</span>`:""}</div>`})()}
     <table><tr style="opacity:.6"><td>Grade</td><td>CeX</td><td>Mazuma</td><td>mMagpie</td><td>Profit</td></tr>${s.V.all.map(r=>`<tr style="${lk&&r===lk?"background:#2a2a2e;font-weight:700":""}"><td>${r.g}</td><td>${r.cex?"£"+r.cex:"–"}</td><td>${r.mz?"£"+r.mz:"–"}</td><td>${r.mm?"£"+r.mm:"–"}</td><td style="color:${col(P(r))}">${F(P(r))}</td></tr>`).join("")}</table>
     <div style="font-size:11px;opacity:.7">${vin&&L.incl?`Cost £${realCost.toFixed(2)} = £${L.incl.toFixed(2)} incl. fee + £${(L.post||POST).toFixed(2)} postage. `:""}“–” = not priced yet. Back Market trade-in isn't tracked yet. Prices ${PRICES_DATE}. Check photos and scams in Flip finder before buying.</div>
     <div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
-  document.body.appendChild(d);
+  {const b0=d.querySelector("b");const sum=(b0?b0.textContent:"Flip finder")+(OFFER?` · 💬 offer £${OFFER}`:"");const full=d.innerHTML;
+   d.innerHTML=`<div class="ffmini">${sum} <span class="tg"></span></div><div class="fffull">${full}</div>`;
+   const setMin=m=>{d.classList.toggle("min",m);d.querySelector(".tg").textContent=m?"▲ more":"▼ less";try{localStorage.setItem("ff_min",m?"1":"0")}catch(e){}};
+   setMin((()=>{try{return localStorage.getItem("ff_min")!=="0"}catch(e){return true}})());
+   d.querySelector(".ffmini").onclick=()=>setMin(!d.classList.contains("min"));}
+  OFFER=0;document.body.appendChild(d);showP(d);
   d.querySelector(".x").onclick=()=>d.remove();
   d.querySelector("[data-go]").onclick=async()=>{try{await navigator.clipboard.writeText(location.href)}catch(e){}window.open(APP,"_blank")};
 }
 let t=0;const run=()=>{clearTimeout(t);t=setTimeout(()=>{try{site()==="vinted"?scanVinted():scanFB();panel()}catch(e){}},250)};
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
-window.addEventListener("scroll",run,{passive:true});run();
+window.addEventListener("scroll",run,{passive:true});try{visualViewport.addEventListener("resize",()=>showP(document.getElementById("ffp")))}catch(e){}run();
 function mergePrices(j){try{if(!j||!Array.isArray(j.items))return;const by={};ITEMS.forEach(it=>by[it.n]=it);
  j.items.forEach(r=>{if(!r||!r.name)return;let it=by[r.name];if(!it){it=by[r.name]={n:r.name,c:r.cat==="game"?"game":(r.cat||"other"),q:r.q||r.name,aka:[],g:[]};ITEMS.push(it)}if(+r.prev_cash>+r.cash)it.drop=Math.round(r.prev_cash-r.cash);
   const row=it.g.find(x=>x[0]===r.grade);const v=[r.grade,+r.cash||0,+r.mz||0,+r.mm||0];if(row){row[1]=v[1]||row[1];row[2]=v[2]||row[2];row[3]=v[3]||row[3]}else it.g.push(v)});
