@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Flip finder HUD
 // @namespace    flipfinder
-// @version      3.1
+// @version      3.2
 // @description  Profit badges on Vinted, Facebook Marketplace, eBay, Gumtree and any other UK shopping site, using Flip finder's CeX prices.
 // @match        *://*/*
 // @exclude      *://claude.ai/*
@@ -39,8 +39,12 @@ let IDX=[];const buildIdx=()=>{IDX=ITEMS.filter(it=>it.c!=="damaged").map(it=>({
 
 const DESCW=new Set("gameboy vita psp import us jp japanese street fat super console only galaxy ultra mini fold flip pixel hero black kindle oasis wh-1000xm4 1000xm4 1000xm5 xm4 xm5 qc45 qc ultra studio fitbit charge garmin forerunner gopro dji macbook m1 m2 m3 air rog ally asus legion go lenovo dreamcast mega drive mini slim wii gamecube n64 psp vita snes nes classic gameboy advance sp color colour 3ds 2ds ds dsi xl portal plus samsung galaxy pixel kindle paperwhite garmin bose sony wh headphones drone dji gopro hero dualsense elite steamdeck z flip fold oasis forerunner beats studio quest meta oculus joy con cons pair left right l r console consoles handheld handhelds bundle bundles with and plus inc incl including includes comes boxed box unboxed new used brand sealed mint good very great excellent perfect condition working works fully tested grey gray neon red blue white black pink coral turquoise yellow green purple silver gold orange edition special limited oled lite v1 v2 hac 001 heg original model uk pal for sale only the a an of in on version dock charger chargers case cases carry cover controllers controller pad joy-con joy-cons joycon joycons grip strap straps cable cables lead leads hdmi set complete extras accessories accessory spare games game x2 x3 two three 2 1 3 4 5 nintendo switch sony playstation ps5 ps4 microsoft xbox series s x digital disc slim pro steam deck lcd valve meta quest apple ipad iphone airpods watch ultra air max wifi wi-fi cellular unlocked gen generation inch kids boys girls family my old hardly barely little rarely like immaculate".split(" "));
 let LAST_GAMELIKE=false;
-const gameLikeRaw=t=>{const n=NORM(t);if(/\b(console|consoles|handheld|bundle|oled|lite)\b/i.test(n)||ACCW.test(n))return false;return tok(t).filter(x=>!DESCW.has(x)&&!/^\d+(gb|tb)?$/.test(x)&&x.length>1).length>=1};
-const gameLike=t=>{const n=NORM(t);if(/switch 2 edition|\b(game|games|cartridge)\b/.test(n)&&!/\b(console|bundle|with|and|plus|inc|including)\b|[+&]/.test(n))return true;if(/\b(console|consoles|handheld|bundle|oled|lite)\b/i.test(n)||ACCW.test(n))return false;const w=tok(t);const left=w.filter(x=>!DESCW.has(x)&&!/^\d+(gb|tb)?$/.test(x)&&x.length>1);return left.length>=2};
+const DEVW=/\b(iphone|ipad|airpods|apple watch|watch ultra|macbook|imac|galaxy|pixel|kindle|gopro|dji|headphones|earbuds|smartwatch|laptop|tablet|phone)\b/;
+const GPLAT=/\b(switch|ps[1-5]|playstation|xbox|nintendo|3ds|2ds|ds|wii|gamecube|gameboy|psp|vita|n64|snes|nes|steam deck|sega|atari)\b/;
+const PARTW_DEV=/\b(screen|lcd|display|digiti[sz]er|housing|back glass|rear glass|chassis|frame|battery|motherboard|logic ?board|charging port|camera lens|rear camera|face ?id|taptic|loud ?speaker|ear ?speaker|flex( cable)?|board only)\b/;
+const FAULTW=/\b(parts only|for parts|spares\s*(or|and|\/|&)?\s*repairs?|spares|faulty|not working|no power|wont turn on|won.?t turn on|icloud locked|activation locked|blacklisted|bricked)\b/;
+const gameLikeRaw=t=>{const n=NORM(t);if(DEVW.test(n)&&!GPLAT.test(n))return false;if(/\b(console|consoles|handheld|bundle|oled|lite)\b/i.test(n)||ACCW.test(n))return false;return tok(t).filter(x=>!DESCW.has(x)&&!/^\d+(gb|tb)?$/.test(x)&&x.length>1).length>=1};
+const gameLike=t=>{const n=NORM(t);if(DEVW.test(n)&&!GPLAT.test(n))return false;if(/switch 2 edition|\b(game|games|cartridge)\b/.test(n)&&!/\b(console|bundle|with|and|plus|inc|including)\b|[+&]/.test(n))return true;if(/\b(console|consoles|handheld|bundle|oled|lite)\b/i.test(n)||ACCW.test(n))return false;const w=tok(t);const left=w.filter(x=>!DESCW.has(x)&&!/^\d+(gb|tb)?$/.test(x)&&x.length>1);return left.length>=2};
 const OPT=new Set("usb c lightning magsafe wifi wi fi cellular unlocked gps 5g 4g black white grey gray silver gold blue red pink green purple midnight starlight console handheld edition import us jp".split(" "));
 const MODELW=new Set("pro max mini plus ultra lite oled slim xl se air fold flip x s e".split(" "));
 let FORCE=null,LAST_H=0;
@@ -110,6 +114,10 @@ function lik(s,title,cls){const n=NORM(title),ctx=CTX();let L=Math.log(Math.max(
  if(cls==="g"){if(GAMEEV.test(n))L+=1.6;if(/\bgames?\b/.test(ctx)&&!/console/.test(ctx))L+=1}else{if(HWEV.test(n))L+=1.6;if(/console/.test(ctx))L+=1}return L}
 function score(title,price){
   if(!price||!title)return null;
+  {const n=NORM(title);const dev=DEVW.test(n)&&!GPLAT.test(n);const pw=dev&&PARTW_DEV.test(n)&&!/\b(with|and|plus|inc|including)\b[^,]{0,20}\b(screen protector|case)\b/.test(n)&&!/\b\d+(gb|tb)\b|\bunlocked\b|\bworks?\b|\bworking\b|\bon (ee|o2|vodafone|three)\b/.test(n);const fw=FAULTW.test(n);
+   if((pw||fw)&&!getFix(title)){const clean=n.replace(new RegExp(FAULTW.source,"g")," ").replace(new RegExp(PARTW_DEV.source,"g")," ").replace(/\b(oled|cracked|smashed|green line|lines?|genuine|original|replacement|for|broken|damaged)\b/g," ");const sv=FORCE;FORCE="hw";const h=score0(clean,price);FORCE=sv;
+    if(h&&h.it&&h.it.c!=="game"){const fam=tok(h.it.n).filter(t=>!/^\d+(gb|tb)$/.test(t)&&!NOISE.has(t)&&!OPT.has(t));const dm=!pw?ITEMS.find(x=>x.c==="damaged"&&fam.every(t=>tok(x.n).includes(t))&&/faulty|cracked|not working/i.test(x.n+" "+x.g.map(r=>r[0]).join(" "))&&value(x)):null;const fp=dm?value(dm).lo.v:0;
+     return{part:true,faulty:!pw,it:h.it,V:h.V,lo:h.lo,hi:h.hi,price,word:pw?(n.match(PARTW_DEV)||[""])[0]:(n.match(FAULTW)||[""])[0],fpay:fp,fprofit:fp?Math.round(fp-cost(price)):null}}}}
   {const n=NORM(title);if(/\b(games?\s+(bundle|job ?lot|collection)|bundle\s+of\s+(\d+\s+)?games|x\s?\d+\s+games|\d+\s*x?\s*games|games\s+x\s?\d+|job ?lot)\b/.test(n)&&!/\b(console|handheld|oled|lite|slim|pro|\d+(gb|tb)|controllers?|joy-con|with\s+(a\s+)?(switch|ps[45]|xbox))\b/.test(n)&&!/^\s*(nintendo\s+)?(switch( 2| oled| lite)?|ps[345]|playstation|xbox[a-z ]*|wii( u)?|3ds|ds)\s*(\+|&|with|and|bundle|console)\b/.test(n)){const sv=FORCE;FORCE="hw";const hv=score0(title,price);FORCE=sv;if(!(hv&&hv.it&&price>=0.6*hv.V.lo.v))return{game:true,price,title,bundle:true}}}
   const fx=getFix(title);if(fx){if(fx==="#game")return{game:true,price,title};if(fx==="#none")return null;if(fx==="#acc"){const s0=score0(title,price);if(s0&&s0.it){s0.acc=true;return s0}return null}const it=ITEMS.find(x=>x.n===fx);if(it){const r=fromItem(it,price,"✏️ your correction");if(r)return r}}
   if(FORCE){const sv=FORCE;if(FORCE==="console")FORCE="hw";const r=score0(title,price);FORCE=sv;return r}
@@ -119,7 +127,7 @@ function score(title,price){
   if(gv)gv._h=gh;if(hv)hv._h=hh;
   if(gv&&hv){const lg=lik(gv,title,"g"),lh=lik(hv,title,"h");const win=lg>=lh?gv:hv,lose=win===gv?hv:gv;if(Math.abs(lg-lh)<.7&&!win.warn){win.warn=`❔ could be ${lose.it.c==="game"?"the game "+lose.it.n.split(" (")[0]:"the "+lose.it.n.split(" (")[0]+" console/hardware"}: ${F(lose.lo)} if so`}return win}
   if(gv&&!hv)return gv;
-  if(hv&&!gv){if(d&&d.game&&GAMEEV.test(NORM(title))&&!HWEV.test(NORM(title)))return d;if(!hv.acc&&gameLikeRaw(title)&&!HWEV.test(NORM(title))&&lik(hv,title,"h")<-2.5)return{game:true,price,title};return hv}
+  if(hv&&!gv){if(d&&d.game&&GAMEEV.test(NORM(title))&&!HWEV.test(NORM(title)))return d;if(!hv.acc&&GPLAT.test(NORM(title))&&gameLikeRaw(title)&&!HWEV.test(NORM(title))&&lik(hv,title,"h")<-2.5)return{game:true,price,title};return hv}
   return d;
 }
 
@@ -135,16 +143,18 @@ css.textContent=`.ffb{position:absolute;left:4px;bottom:4px;z-index:50;font:700 
 #ffp .x{position:absolute;right:10px;top:6px;background:none;color:#aaa;flex:none;padding:4px;font-size:18px}`;
 document.head.appendChild(css);
 const parsePrice=t=>{const m=String(t).match(/£\s?(\d{1,4}(?:[.,]\d{2})?)/);return m?parseFloat(m[1].replace(",",".")):0};
+const put=(host,b)=>{if(host._ffAfter){b.style.position="relative";b.style.left="auto";b.style.bottom="auto";b.style.display="inline-block";b.style.marginTop="4px";host._ffAfter.after(b)}else host.appendChild(b)};
 function badge(host,s){
-  if(host.querySelector(":scope > .ffb"))return;
-  if(s.game){if(getComputedStyle(host).position==="static")host.style.position="relative";const b=document.createElement("div");b.className="ffb";b.style.opacity=".7";b.style.border="2px solid #52525b";b.innerHTML=`<span style="color:#a1a1aa">🎮 game</span><small>not on your list yet · logged</small>`;host.appendChild(b);if(s.title)logMiss(s.title);return}
-  if(s.key){if(getComputedStyle(host).position==="static")host.style.position="relative";const b=document.createElement("div");b.className="ffb";b.style.border="2px solid #a78bfa";b.innerHTML=`<span style="color:#c4b5fd">🔑 game-key card</span><small>download code, not the full cartridge: CeX pays less · logged</small>`;host.appendChild(b);logMiss(s.it.n+" (Game-Key Card)");return}
-  if(s.acc){if(getComputedStyle(host).position==="static")host.style.position="relative";const b=document.createElement("div");b.className="ffb";b.style.opacity=".75";b.style.border="2px solid #52525b";b.innerHTML=`<span style="color:#a1a1aa">🧩 probably ${s.word.toLowerCase().replace(/\s*only$/,"")} only</span><small>${s.it.n.split(" (")[0].slice(0,24)} accessory${typeof s.lo==="number"?" · if real: "+F(s.lo):""}</small>`;host.appendChild(b);return}
+  if(host.querySelector(":scope > .ffb")||host._ffDone)return;host._ffDone=1;
+  if(s.part){if(!host._ffAfter&&getComputedStyle(host).position==="static")host.style.position="relative";const b=document.createElement("div");b.className="ffb";b.style.border="2px solid #f97316";b.innerHTML=`<span style="color:#fdba74">🔧 ${s.faulty?"faulty / spares":(s.word||"part")+" only"}</span><small>${s.it.n.split(" (")[0].slice(0,28)}${s.fpay?` · Mazuma faulty £${s.fpay} → ${F(s.fprofit)}`:` ${s.faulty?"for repair":"part"}: CeX won't buy it as-is`} · working one pays £${s.V.lo.v}–${s.V.hi.v}</small>`;put(host,b);return}
+  if(s.game){if(getComputedStyle(host).position==="static")host.style.position="relative";const b=document.createElement("div");b.className="ffb";b.style.opacity=".7";b.style.border="2px solid #52525b";b.innerHTML=`<span style="color:#a1a1aa">🎮 game</span><small>not on your list yet · logged</small>`;put(host,b);if(s.title)logMiss(s.title);return}
+  if(s.key){if(getComputedStyle(host).position==="static")host.style.position="relative";const b=document.createElement("div");b.className="ffb";b.style.border="2px solid #a78bfa";b.innerHTML=`<span style="color:#c4b5fd">🔑 game-key card</span><small>download code, not the full cartridge: CeX pays less · logged</small>`;put(host,b);logMiss(s.it.n+" (Game-Key Card)");return}
+  if(s.acc){if(getComputedStyle(host).position==="static")host.style.position="relative";const b=document.createElement("div");b.className="ffb";b.style.opacity=".75";b.style.border="2px solid #52525b";b.innerHTML=`<span style="color:#a1a1aa">🧩 probably ${s.word.toLowerCase().replace(/\s*only$/,"")} only</span><small>${s.it.n.split(" (")[0].slice(0,24)} accessory${typeof s.lo==="number"?" · if real: "+F(s.lo):""}</small>`;put(host,b);return}
   if(getComputedStyle(host).position==="static")host.style.position="relative";
   const b=document.createElement("div");b.className="ffb";
   b.style.border="2px solid "+col(s.lo);
   b.innerHTML=`<span style="color:${col(s.lo)}">${s.warn&&s.warn[0]==="❓"?"❓ ":""}${F(s.lo)}${s.hi>s.lo?" to "+F(s.hi):""}</span> ${s.lo>=BIG&&!s.warn?"🔥":""}<small>${(s.amb?s.it.n.replace(/\s*\d+\s?(GB|TB)\b/i,"").split(" (")[0]+(s.it.c==="game"?" (platform?)":" (storage?)"):s.it.n).slice(0,34)}${s.it.drop?" ⬇️£"+s.it.drop:""}${s.lo<GREEN&&maxBuy(s.V.lo.v+(s.bsum||0))>0?"<br>💬 offer £"+maxBuy(s.V.lo.v+(s.bsum||0)):""}${s.warn?"<br>"+s.warn:""}</small>`;
-  host.appendChild(b);
+  put(host,b);
 }
 function scanVinted(){
   document.querySelectorAll('a[href*="/items/"]').forEach(a=>{
@@ -175,7 +185,9 @@ function scanGeneric(){
     const title=raw.replace(PRICE_RE,"").replace(/\s+/g," ").trim();if(!KEYW.test(NORM(title))&&!FRANCH.test(NORM(title))&&!/\b(console|iphone|ipad|airpods|watch|macbook|galaxy|pixel|gopro|drone|headphones)\b/i.test(title))return;
     seen.add(card);card.dataset.ffc=1;a.dataset.ff=1;
     const tx=card.innerText||"";const pm=tx.match(/\+\s?£\s?(\d{1,3}\.\d{2})\s*(postage|delivery|p&p|shipping)/i);const tot=pr+(pm?parseFloat(pm[1]):0);
-    const s=score(title,tot);const img=card.querySelector("img");const host=img?img.parentElement:card;
+    const cond=/\b(parts only|for parts or not working|spares or repairs?)\b/i.test(tx)&&!FAULTW.test(NORM(title))?" for parts":"";
+    const s=score(title+cond,tot);const img=card.querySelector("img");let host=img?img.parentElement:card;
+    if(img){const iw=img.getBoundingClientRect().width||img.offsetWidth;let el=img.parentElement;while(el&&el.parentElement&&el.parentElement!==card&&(el.parentElement.getBoundingClientRect().width||0)<=iw*1.25)el=el.parentElement;host=el||img.parentElement;if(iw>20&&(host.getBoundingClientRect().width||0)>iw*1.25){host._ffAfter=img}}
     if(s)badge(host,s);else{const nt=NORM(title);if(ACCW.test(nt)&&KEYW.test(nt))badge(host,{acc:true,word:nt.match(ACCW)[0],it:{n:nt.match(KEYW)[0]}})}
   });
 }
@@ -255,11 +267,12 @@ function panel(){
   if(old)old.style.display="none";const L0=readListing();const key=url+"|"+pr+"|"+L0.txt.length;if(key===lastPanel&&old){showP(old);return}lastPanel=key;if(old)old.remove();
   const L=L0;const bc=(L0.txt.match(/Video games & consoles\s*\/\s*([A-Za-z &]+)/)||[])[1]||"";FORCE=/^\s*Consoles/i.test(bc)?"console":/^\s*Video games/i.test(bc)?"game":null;let st2=title,dnote="";if(!getFix(title)){const dsc=NORM(L0.desc||"");if(!/\b\d+\s?(gb|tb)\b/i.test(title)){const m=dsc.match(/\b(\d{1,4})\s?(gb|tb)\b(?!\s*(ram|memory card|sd|micro))/);if(m){st2+=" "+m[1]+m[2];dnote+=m[1]+m[2].toUpperCase()+" "}}if(!/\b(digital|disc)\b/i.test(title)){if(/\bdigital\s+(edition|version|console|model)\b/.test(dsc)){st2+=" digital";dnote+="Digital "}else if(/\bdisc\s+(edition|version|drive|model|console)\b/.test(dsc)){st2+=" disc";dnote+="Disc "}}if(!/\b(slim|oled)\b/i.test(title)){const m=dsc.match(/\b(slim|oled)\s+(console|model|version|edition)\b/);if(m){st2+=" "+m[1];dnote+=m[1]+" "}}}
   let s=score(st2,pr);if(s&&dnote&&!s.game&&!s.key)s.warn=(s.warn?s.warn+"<br>":"")+"📝 From the description: "+dnote.trim();FORCE=null;if(s&&s.acc&&/^\s*Consoles/i.test(bc))s.acc=false;if(/^\s*Accessor/i.test(bc)&&s&&!s.game)s.acc=true;const d=document.createElement("div");d.id="ffp";
-  if(s&&s.key){logMiss(s.it.n+" (Game-Key Card)");d.innerHTML=`<button class="x" aria-label="Close">×</button><b>🔑 Game-key card</b><br><span style="opacity:.8">The box holds a download code, not the full game, so CeX pays less than for the cartridge (${s.it.n}). It's logged, and tonight's catalogue run will look up the key-card price.</span><div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
+  if(s&&s.part){d.innerHTML=`<button class="x" aria-label="Close">×</button><b>🔧 ${s.faulty?"Faulty / spares or repairs":"A "+(s.word||"part")+", not a working "+s.it.n.split(" (")[0]}</b><br><span style="opacity:.8">${s.fpay?`Mazuma pays <b>£${s.fpay}</b> for a faulty one, so <b>${F(s.fprofit)}</b> at this price.`:"CeX, Mazuma and musicMagpie won't buy this as-is."} A working ${s.it.n.split(" (")[0]} pays £${s.V.lo.v}–£${s.V.hi.v}, so it's only worth it if you can repair it or sell it on as parts.</span><div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
+  else if(s&&s.key){logMiss(s.it.n+" (Game-Key Card)");d.innerHTML=`<button class="x" aria-label="Close">×</button><b>🔑 Game-key card</b><br><span style="opacity:.8">The box holds a download code, not the full game, so CeX pays less than for the cartridge (${s.it.n}). It's logged, and tonight's catalogue run will look up the key-card price.</span><div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
   else if(s&&s.game){if(s.title)logMiss(s.title);d.innerHTML=`<button class="x" aria-label="Close">×</button><b>🎮 A game that isn't on your list yet</b><br><span style="opacity:.8">Logged. Send your misses (📤 button) and the nightly run prices it. Until then, screenshot it and check in Flip finder.</span><div class="row"><button data-go>📋 Copy link & check in Flip finder</button></div>`}
   else if(s&&s.acc){const dt=L0.txt;const realCue=/\b(console|handheld|tablet|unit)\b[^.]{0,60}\b(works?|working|fully|hardly used|barely used|good condition|great condition|perfect|battery|boxed|charged)\b|\b(comes with|includes?|including|along with|plus)\b[^.]{0,50}\b(console|switch|lite|oled|ps5|playstation|xbox|steam deck|deck|ipad|iphone|joy-?cons?|controller)\b|\b(switch|lite|oled|ps5|deck|ipad|iphone|xbox|quest|watch)\b[^.]{0,30}(\d+\s?(gb|tb)\b|\b(colour|color|model|edition)\b)|\b(switch|lite|oled|ps5|playstation|deck|ipad|iphone|xbox|quest|watch)\b[^.]{0,40}\b(works|working)\b/i,accCue=/\b(case|box|cover|charger|dock|stand)\s+only\b|\bno\s+console\b|\bconsole\s+(is\s+)?not\s+included\b|\bjust\s+the\s+(case|box|cover|charger|dock)\b|\bdoes\s+not\s+include\s+the\s+console\b/i;
    if(realCue.test(dt)&&!accCue.test(dt))s.acc=false;}
-  if(s&&(s.game||s.key)){}
+  if(s&&(s.game||s.key||s.part)){}
   else if(s&&s.acc){d.innerHTML=`<button class="x" aria-label="Close">×</button><b>🧩 Probably an accessory, not the item</b><br><span style="opacity:.8">The title says “${s.word}” and nothing in the description says the ${s.it.n.split(" (")[0]} itself is included. If it is the real thing, it would be <b>${F(s.lo)}</b> profit (worst case), so check the photos.</span><div class="row"><button data-go>📋 Copy link & check anyway</button></div>`}
   else if(!s){if(KEYW.test(NORM(title)))logMiss(title);const tn=NORM(title),acc=ACCW.test(tn)&&KEYW.test(tn);d.innerHTML=`<button class="x" aria-label="Close">×</button><b>Flip finder</b><br><span style="opacity:.8">${acc?`Looks like a ${tn.match(ACCW)[0]} (accessory), and no model is named. If it might be the real item, screenshot it and check in Flip finder.`:"Not on your list yet. Screenshot it and check in Flip finder for a price."}</span><div class="row"><button data-go>📋 Copy link & open Flip finder</button></div>`}
   else{const A=assess(s.it,L,pr);const vin=site()==="vinted";const realCost=vin&&L.incl?L.incl+(L.post||POST):cost(pr)+(site()==="ebay"&&!/free postage/i.test(L.txt)?(L.post||0):0);
