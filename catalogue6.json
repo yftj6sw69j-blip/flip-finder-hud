@@ -1,0 +1,70 @@
+{
+"updated": "14 Dec 2026",
+"source": "CeX UK sell search (nightly)",
+"items": [
+{
+"name": "Call of Duty: Black Ops 6 (No DLC) (PS5)",
+"grade": "",
+"cat": "game",
+"cash": 4,
+"voucher": 6,
+"q": "call of duty black ops 6 ps5"
+},
+{
+"name": "Toca Touring Car Championship, Unboxed (GBC)",
+"grade": "",
+"cat": "game",
+"cash": 0.7,
+"voucher": 1.5,
+"q": "toca touring car championship game boy colour"
+},
+{
+"name": "Toca Touring Car Championship, w/o Manual, Boxed (GBC)",
+"grade": "",
+"cat": "game",
+"cash": 2,
+"voucher": 3,
+"q": "toca touring car championship game boy colour boxed"
+},
+{
+"name": "Toca Touring Car Championship, w/ Manual, Boxed (GBC)",
+"grade": "",
+"cat": "game",
+"cash": 3,
+"voucher": 4,
+"q": "toca touring car championship game boy colour boxed manual"
+},
+{
+"name": "Toca Touring Car Championship, Mint (GBC)",
+"grade": "",
+"cat": "game",
+"cash": 10,
+"voucher": 14,
+"q": "toca touring car championship game boy colour mint"
+},
+{
+"name": "Mouse: P.I. For Hire (PS5)",
+"grade": "",
+"cat": "game",
+"cash": 12,
+"voucher": 18,
+"q": "mouse p.i. for hire ps5"
+},
+{
+"name": "Mouse: P.I. For Hire Mouseburg Edition (PS5)",
+"grade": "",
+"cat": "game",
+"cash": 34,
+"voucher": 41,
+"q": "mouse p.i. for hire mouseburg ps5"
+},
+{
+"name": "Mouse: P.I. For Hire Mouseburg Edition (Xbox Series)",
+"grade": "",
+"cat": "game",
+"cash": 31,
+"voucher": 37,
+"q": "mouse p.i. for hire mouseburg xbox series"
+}
+]
+}
