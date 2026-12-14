@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Flip finder HUD
 // @namespace    flipfinder
-// @version      4.1
+// @version      4.2
 // @description  Profit badges on Vinted, Facebook Marketplace, eBay, Gumtree and any other UK shopping site, using Flip finder's CeX prices.
 // @match        *://*/*
 // @exclude      *://claude.ai/*
@@ -269,7 +269,7 @@ function assess(it,L,price){
   const V=value(it);if(V){const names=V.all.map(r=>r.g);
    if(out.flags.some(f=>/Scratch/.test(f))||/Satisfactory/.test(L.cond))out.grade=V.all[0].g;
    else if(out.boxed===true)out.grade=names.find(g=>/boxed|mint|^a\b/i.test(g)&&!/unboxed/i.test(g))||null;
-   else if(out.boxed===false)out.grade=names.find(g=>/unboxed/i.test(g))||null;}
+   else if(out.boxed===false||out.boxed===null)out.grade=names.find(g=>/unboxed/i.test(g))||null;}
   return out;
 }
 let lastPanel="",OFFER=0;
@@ -327,7 +327,7 @@ function panel(){
   {const fb=d.querySelector("[data-fix]");if(fb)fb.onclick=()=>{const L=d.querySelector(".fixl");const w=new Set(tok(title));const sc=IDX.map(x=>{let m=0,r=0;x.cands.forEach(c=>{const k=c.filter(t=>w.has(t)&&t.length>=3&&!/^\d+$/.test(t)&&!["man","new","super","mini","pro","max","plus","the","bros"].includes(t)).length;const rr=c.filter(t=>w.has(t)).length/c.length;if(k>m||(k===m&&rr>r)){m=k;r=rr}});return{it:x.it,m,r}}).filter(x=>x.m>0&&value(x.it)).sort((a,b)=>b.m-a.m||b.r-a.r||a.it.n.length-b.it.n.length);const seen=new Set(),top=[];for(const x of sc){if(seen.has(x.it.n))continue;seen.add(x.it.n);top.push(x.it);if(top.length>=8)break}
    const cur=getFix(title);L.innerHTML=`<div style="margin-top:8px;font-size:12px;opacity:.8">What is it really? This listing and ones titled the same will use your answer.</div>`+top.map(it=>`<button class="ffopt" data-v="${it.n.replace(/"/g,"&quot;")}">${it.c==="game"?"🎮":"🕹"} ${it.n.replace(/</g,"&lt;")} <span style="opacity:.6">£${value(it).lo.v}–${value(it).hi.v}</span></button>`).join("")+`<button class="ffopt" data-v="#game">🎮 A game that isn't listed</button><button class="ffopt" data-v="#acc">🧩 An accessory, not the item</button><button class="ffopt" data-v="#none">🚫 Not tech, ignore it</button>${cur?`<button class="ffopt" data-v="#reset">↩️ Undo my fix</button>`:""}`;
    L.querySelectorAll(".ffopt").forEach(b=>b.onclick=()=>{const v=b.dataset.v;setFix(title,v==="#reset"?null:v);if(v==="#game")logMiss(title);lastPanel="";document.querySelectorAll("[data-ff]").forEach(a=>{delete a.dataset.ff;const x=a.querySelector(".ffb");if(x)x.remove()});run()})}}
-  d.querySelector("[data-go]").onclick=async()=>{try{await navigator.clipboard.writeText(location.href)}catch(e){}window.open(APP,"_blank")};
+  d.querySelector("[data-go]").onclick=async()=>{/* hand Flip finder the real listing data, so it never has to guess the price from the link */const data={t:title.replace(/\s+/g," ").trim().slice(0,140),p:pr,post:L0.post||0,c:L0.cond||"",d:(L0.desc||"").replace(/\s+/g," ").trim().slice(0,700),s:site()};const link=location.href.split("#")[0]+"#ff="+encodeURIComponent(JSON.stringify(data));try{await navigator.clipboard.writeText(link)}catch(e){}window.open(APP,"_blank")};
 }
 let t=0;const run=()=>{clearTimeout(t);t=setTimeout(()=>{try{const st=site();st==="vinted"?scanVinted():st==="fb"?scanFB():scanGeneric();panel()}catch(e){}},250)};
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
